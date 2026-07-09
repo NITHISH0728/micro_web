@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Videos - Engineering Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "inverse-surface": "#303031",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#c00000",
+                        "on-background": "#1b1c1c",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-container": "#e2e3e3",
+                        "secondary": "#5f5e5e",
+                        "primary-fixed": "#ffdad4",
+                        "on-secondary-container": "#636262",
+                        "on-primary-fixed-variant": "#930000",
+                        "tertiary-container": "#636565",
+                        "primary-container": "#cc0000",
+                        "tertiary": "#4b4d4d",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2dfde",
+                        "inverse-on-surface": "#f2f0f0",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-primary-container": "#ffdad4",
+                        "surface-container": "#efeded",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-dim": "#dbdad9",
+                        "on-surface-variant": "#5e3f3a",
+                        "inverse-primary": "#ffb4a8",
+                        "outline": "#926e69",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface": "#fbf9f8",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "surface-variant": "#e4e2e2",
+                        "primary": "#9e0000",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-bright": "#fbf9f8",
+                        "surface-container-low": "#f5f3f3",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#410000",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-high": "#e9e8e7",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#e8bdb6",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "container-max": "1280px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf9f8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .video-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px rgba(0,0,0,0.08);
+        }
+        .active-sidebar-item {
+            background-color: rgba(158, 0, 0, 0.05);
+            color: #9e0000;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- TopNavBar -->
+<header class="bg-inverse-surface dark:bg-inverse-surface border-b border-outline-variant docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="font-headline-md text-headline-md font-bold text-surface-lowest dark:text-surface-lowest text-white" style="opacity: 0;">Engineering Hub</div><nav class="hidden md:flex items-center gap-lg ml-auto"><a class="font-label-md text-label-md text-white font-bold border-b-2 border-white pb-1 transition-colors duration-200" href="#">Videos</a><a class="font-label-md text-label-md text-white hover:text-white/80 transition-colors duration-200" href="#">GitHub</a><a class="font-label-md text-label-md text-white hover:text-white/80 transition-colors duration-200" href="#">Kaggle</a></nav>
+</div>
+</header>
+<!-- Page Header (Department Title) -->
+<section class="bg-[#333333] text-white py-xl">
+<div class="max-w-container-max mx-auto px-gutter">
+<h1 class="font-display-lg text-display-lg mb-sm border-l-4 border-primary-container pl-md" style="color: rgb(204, 0, 0);">BTech. Information Technology</h1>
+<nav class="flex text-label-md font-label-md text-surface-container-highest">
+<span class="hover:text-white cursor-pointer">Home</span>
+<span class="mx-xs material-symbols-outlined text-[14px] pt-1">chevron_right</span>
+<span class="hover:text-white cursor-pointer">Department</span>
+<span class="mx-xs material-symbols-outlined text-[14px] pt-1">chevron_right</span>
+<span class="text-white" style="color: rgb(204, 0, 0);">Videos</span>
+</nav>
+</div>
+</section>
+<!-- Main Content Cluster -->
+<main class="max-w-container-max mx-auto px-gutter py-xl flex flex-col md:flex-row gap-lg">
+<!-- Sidebar Navigation -->
+<!-- Right Content Area -->
+<div class="w-full"><!-- Hamburger Menu Button --><div class="mb-lg sticky top-16 z-40 bg-background/80 backdrop-blur-sm py-sm border-b border-outline-variant/30">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-md">
+<div class="flex items-center gap-md">
+<button class="p-sm bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors flex items-center gap-sm font-label-md text-label-md" id="menu-toggle">
+<span class="material-symbols-outlined">menu</span> Menu
+      </button>
+<div class="hidden md:flex flex-wrap gap-xs">
+<button class="px-md py-1 rounded-full bg-primary text-white text-label-sm font-label-md">All</button>
+<button class="px-md py-1 rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest transition-colors text-label-sm font-label-md">Computer Vision</button>
+<button class="px-md py-1 rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest transition-colors text-label-sm font-label-md">NLP</button>
+<button class="px-md py-1 rounded-full bg-surface-container-high text-secondary hover:bg-surface-container-highest transition-colors text-label-sm font-label-md">ML</button>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<div class="relative w-full md:w-64 group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-1.5 bg-surface-container border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-body-md" placeholder="Search datasets..." type="text"/>
+</div>
+</div>
+</div>
+</div><!-- Collapsible Menu Overlay --><div class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" id="mobile-menu"><div class="w-80 h-full bg-surface-container-low p-md shadow-xl flex flex-col"><div class="flex justify-between items-center mb-lg"><span class="font-headline-md text-headline-md font-bold">Navigation</span><button class="material-symbols-outlined p-xs hover:bg-surface-container-high rounded-full" id="menu-close">close</button></div><nav class="space-y-base"><a class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]">home</span> Home</a><a class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]">videocam</span> Videos</a><a class="flex items-center gap-sm p-sm rounded-lg active-sidebar-item transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]" style='font-variation-settings: "FILL" 1;'>database</span> Kaggle Datasets</a><a class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]">code</span> GitHub Projects</a></nav></div></div><script>const menuToggle = document.getElementById('menu-toggle'); const mobileMenu = document.getElementById('mobile-menu'); const menuClose = document.getElementById('menu-close'); menuToggle.addEventListener('click', () => mobileMenu.classList.remove('hidden')); menuClose.addEventListener('click', () => mobileMenu.classList.add('hidden')); mobileMenu.addEventListener('click', (e) => { if (e.target === mobileMenu) mobileMenu.classList.add('hidden'); });</script>
+<!-- Video Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md"><a class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 flex flex-col" href="https://www.kaggle.com/datasets?search=healthcare" target="_blank"><div class="aspect-video overflow-hidden"><img alt="Healthcare Dataset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn8SPntaSaYIJ7BNoapQdg_b41QGBLfLAxFGLs6MCbxCxjcW6le4XAfuq2T0A2eIMCmAJsUeZA1JkAWcCoOg7QP6uo8JgcgKZ0OQmvWiRi7i72_Dp3TX9djj9w2aO35Y2CZZPUAYk1y46gqYkAQUBzTSP1eYJWGWHNlhrmYkBs_G8ikU4SHcPH_einB9ZW6n4utMvkzbUVSvVHkX-IBZlRR90k1F3DacOMsh5MVtn_V5jVw9leHQa9w" style="object-position: 0% 0%;"/></div><div class="p-md flex-grow flex flex-col"><div class="flex justify-between items-start mb-xs"><h3 class="font-label-md text-label-md text-primary-container">Healthcare: Medical Scans</h3><span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-0.5 rounded font-bold">Dataset</span></div><p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">MRI, CT &amp; X-ray images for analysis and diagnostic model training.</p><div class="mt-auto flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">database</span> 2.4 GB</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">description</span> 1,200 files</span></div></div></a><a class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 flex flex-col" href="https://www.kaggle.com/datasets?search=finance" target="_blank"><div class="aspect-video overflow-hidden"><img alt="Finance Dataset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn8SPntaSaYIJ7BNoapQdg_b41QGBLfLAxFGLs6MCbxCxjcW6le4XAfuq2T0A2eIMCmAJsUeZA1JkAWcCoOg7QP6uo8JgcgKZ0OQmvWiRi7i72_Dp3TX9djj9w2aO35Y2CZZPUAYk1y46gqYkAQUBzTSP1eYJWGWHNlhrmYkBs_G8ikU4SHcPH_einB9ZW6n4utMvkzbUVSvVHkX-IBZlRR90k1F3DacOMsh5MVtn_V5jVw9leHQa9w" style="object-position: 20% 0%;"/></div><div class="p-md flex-grow flex flex-col"><div class="flex justify-between items-start mb-xs"><h3 class="font-label-md text-label-md text-primary-container">Finance: Stock Charts</h3><span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-0.5 rounded font-bold">Dataset</span></div><p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Historical market data and trends for predictive financial modeling.</p><div class="mt-auto flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">database</span> 850 MB</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">description</span> 45 files</span></div></div></a><a class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 flex flex-col" href="https://www.kaggle.com/datasets?search=agriculture" target="_blank"><div class="aspect-video overflow-hidden"><img alt="Agriculture Dataset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn8SPntaSaYIJ7BNoapQdg_b41QGBLfLAxFGLs6MCbxCxjcW6le4XAfuq2T0A2eIMCmAJsUeZA1JkAWcCoOg7QP6uo8JgcgKZ0OQmvWiRi7i72_Dp3TX9djj9w2aO35Y2CZZPUAYk1y46gqYkAQUBzTSP1eYJWGWHNlhrmYkBs_G8ikU4SHcPH_einB9ZW6n4utMvkzbUVSvVHkX-IBZlRR90k1F3DacOMsh5MVtn_V5jVw9leHQa9w" style="object-position: 40% 0%;"/></div><div class="p-md flex-grow flex flex-col"><div class="flex justify-between items-start mb-xs"><h3 class="font-label-md text-label-md text-primary-container">Agriculture: Crop Images</h3><span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-0.5 rounded font-bold">Dataset</span></div><p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Aerial imagery for yield prediction and crop health monitoring.</p><div class="mt-auto flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">database</span> 5.1 GB</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">description</span> 8,400 files</span></div></div></a><a class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 flex flex-col" href="https://www.kaggle.com/datasets?search=computer+vision" target="_blank"><div class="aspect-video overflow-hidden"><img alt="Computer Vision Dataset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn8SPntaSaYIJ7BNoapQdg_b41QGBLfLAxFGLs6MCbxCxjcW6le4XAfuq2T0A2eIMCmAJsUeZA1JkAWcCoOg7QP6uo8JgcgKZ0OQmvWiRi7i72_Dp3TX9djj9w2aO35Y2CZZPUAYk1y46gqYkAQUBzTSP1eYJWGWHNlhrmYkBs_G8ikU4SHcPH_einB9ZW6n4utMvkzbUVSvVHkX-IBZlRR90k1F3DacOMsh5MVtn_V5jVw9leHQa9w" style="object-position: 60% 0%;"/></div><div class="p-md flex-grow flex flex-col"><div class="flex justify-between items-start mb-xs"><h3 class="font-label-md text-label-md text-primary-container">Computer Vision: Object Detection</h3><span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-0.5 rounded font-bold">Dataset</span></div><p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Images with labeled objects and classes for autonomous systems.</p><div class="mt-auto flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">database</span> 12.3 GB</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">description</span> 50,000 files</span></div></div></a><a class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 flex flex-col" href="https://www.kaggle.com/datasets?search=nlp" target="_blank"><div class="aspect-video overflow-hidden"><img alt="NLP Dataset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn8SPntaSaYIJ7BNoapQdg_b41QGBLfLAxFGLs6MCbxCxjcW6le4XAfuq2T0A2eIMCmAJsUeZA1JkAWcCoOg7QP6uo8JgcgKZ0OQmvWiRi7i72_Dp3TX9djj9w2aO35Y2CZZPUAYk1y46gqYkAQUBzTSP1eYJWGWHNlhrmYkBs_G8ikU4SHcPH_einB9ZW6n4utMvkzbUVSvVHkX-IBZlRR90k1F3DacOMsh5MVtn_V5jVw9leHQa9w" style="object-position: 80% 0%;"/></div><div class="p-md flex-grow flex flex-col"><div class="flex justify-between items-start mb-xs"><h3 class="font-label-md text-label-md text-primary-container">NLP: Text Nodes</h3><span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-0.5 rounded font-bold">Dataset</span></div><p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Language models and text corpora for sentiment analysis and translation.</p><div class="mt-auto flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">database</span> 1.1 GB</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">description</span> 200 files</span></div></div></a><a class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 flex flex-col" href="https://www.kaggle.com/datasets?search=deep+learning" target="_blank"><div class="aspect-video overflow-hidden"><img alt="Deep Learning Dataset" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcn8SPntaSaYIJ7BNoapQdg_b41QGBLfLAxFGLs6MCbxCxjcW6le4XAfuq2T0A2eIMCmAJsUeZA1JkAWcCoOg7QP6uo8JgcgKZ0OQmvWiRi7i72_Dp3TX9djj9w2aO35Y2CZZPUAYk1y46gqYkAQUBzTSP1eYJWGWHNlhrmYkBs_G8ikU4SHcPH_einB9ZW6n4utMvkzbUVSvVHkX-IBZlRR90k1F3DacOMsh5MVtn_V5jVw9leHQa9w" style="object-position: 100% 0%;"/></div><div class="p-md flex-grow flex flex-col"><div class="flex justify-between items-start mb-xs"><h3 class="font-label-md text-label-md text-primary-container">Deep Learning: Network Vis</h3><span class="bg-primary-fixed text-on-primary-fixed-variant text-[10px] px-2 py-0.5 rounded font-bold">Dataset</span></div><p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Pre-processed data for training and visualizing neural network architectures.</p><div class="mt-auto flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant"><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">database</span> 3.7 GB</span><span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">description</span> 5,000 files</span></div></div></a></div>
+<!-- Pagination -->
+<div class="mt-xl flex items-center justify-center gap-base">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-inverse-surface border-t border-tertiary-container full-width">
+<div class="w-full py-xl px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center">
+<div class="mb-md md:mb-0">
+<div class="font-label-md text-label-md font-bold text-surface-lowest mb-xs">Engineering Hub</div>
+<div class="font-label-sm text-label-sm text-secondary-fixed-dim">© 2024 College of Engineering. All rights reserved.</div>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Contact Us</a>
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Accessibility</a>
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple search interaction logic
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.video-card-hover');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if(title.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth header transition on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

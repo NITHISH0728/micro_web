@@ -1,0 +1,163 @@
+/* =========================================================
+   ENGINEERING HUB – GITHUB PROJECTS PAGE SPECIFIC STYLES
+   ========================================================= */
+
+/* --- Search & filter toolbar bar --- */
+.github-filter-bar {
+  position: sticky;
+  top: 107px;
+  z-index: var(--z-sticky);
+  background-color: rgba(251, 249, 248, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: var(--space-sm) 0;
+  margin-bottom: 0;
+}
+
+.github-filter-bar__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 1024px) {
+  .github-filter-bar__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+}
+
+.github-filter-bar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.github-filter-bar__search {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* --- Hero badge (above the hero heading on GitHub page) --- */
+.github-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(158, 0, 0, 0.15);
+  color: var(--color-primary-fixed);
+  border: 1px solid rgba(158, 0, 0, 0.25);
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-label-sm-size);
+  font-family: var(--font-family);
+  margin-bottom: var(--space-md);
+}
+
+/* --- Main content wrapper --- */
+.github-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--space-gutter);
+}
+
+/* --- Project grid --- */
+.github-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .github-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .github-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --- Custom scrollbar for filter chips --- */
+.filter-chips::-webkit-scrollbar {
+  height: 3px;
+}
+
+.filter-chips::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.filter-chips::-webkit-scrollbar-thumb {
+  background: var(--color-outline);
+  border-radius: 10px;
+}
+
+/* =========================================================
+   GITHUB PROFILE CARD – AVATAR THUMBNAIL & LINK STYLES
+   ========================================================= */
+
+/* Thumbnail that holds the GitHub avatar image */
+.project-card__thumbnail--github {
+  position: relative;
+  overflow: hidden;
+  background-color: #0d1117;
+}
+.project-card__gh-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.project-card--link:hover .project-card__gh-avatar {
+  transform: scale(1.05);
+}
+
+/* Make the whole card a link without losing card look */
+.project-card--link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow var(--transition-smooth), transform var(--transition-smooth);
+}
+.project-card--link:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Author avatar as image circle */
+.project-card__avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--color-surface-variant);
+}
+.project-card__avatar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Action span (not a button, since card is already an <a>) */
+.project-card__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-family: var(--font-family);
+  white-space: nowrap;
+}

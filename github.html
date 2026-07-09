@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Projects – IT Department Resource Hub | St. Joseph's College of Engineering</title>
+  <meta name="description" content="Browse open-source contributions and final year projects developed by students and faculty of the IT Department." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/github.css" />
+</head>
+<body data-page="github">
+
+  <!-- ===== NAVIGATION DRAWER OVERLAY ===== -->
+  <div id="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===== NAVIGATION DRAWER ===== -->
+  <aside id="site-drawer" role="navigation" aria-label="Site navigation">
+    <div class="drawer__header">
+      <span class="drawer__title">Navigation</span>
+      <button class="drawer__close-btn" id="drawer-close-btn" aria-label="Close navigation">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="drawer__nav">
+      <ul class="drawer__nav-list">
+        <li>
+          <a href="index.html" class="drawer__nav-item" data-nav="home">
+            <span class="material-symbols-outlined">home</span>
+            <span>🏠 Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="videos.html" class="drawer__nav-item" data-nav="videos">
+            <span class="material-symbols-outlined">video_library</span>
+            <span>🎥 Videos</span>
+          </a>
+        </li>
+        <li>
+          <a href="kaggle.html" class="drawer__nav-item" data-nav="kaggle">
+            <span class="material-symbols-outlined">database</span>
+            <span>📊 Kaggle Datasets</span>
+          </a>
+        </li>
+        <li>
+          <a href="github.html" class="drawer__nav-item active" data-nav="github">
+            <span class="material-symbols-outlined">code</span>
+            <span>💻 GitHub Projects</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="drawer__footer">
+      <p class="drawer__footer-text">B.Tech Information Technology</p>
+    </div>
+  </aside>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="main-header">
+    <div class="site-header__inner">
+      <!-- Brand -->
+      <div class="site-header__brand">
+        <img
+          src="images/logo.png"
+          alt="St. Joseph's College of Engineering Logo"
+          class="site-header__logo"
+        />
+        <div class="site-header__college">
+          <span class="site-header__college-name">St. Joseph's College of Engineering</span>
+          <span class="site-header__college-sub">(An Autonomous Institution)</span>
+          <span class="site-header__college-code">Counselling Code: 1317</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="index.html" class="site-header__nav-link">Home</a>
+        <a href="videos.html" class="site-header__nav-link">Videos</a>
+        <a href="kaggle.html" class="site-header__nav-link">Kaggle Datasets</a>
+        <a href="github.html" class="site-header__nav-link active">GitHub Projects</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="site-header__menu-btn" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION (Left-aligned) ===== -->
+  <section class="page-hero page-hero--full" aria-label="GitHub Projects page hero">
+    <div class="page-hero__bg">
+      <img
+        src="im/gh.jpg"
+        alt="GitHub code repository visualization"
+        class="page-hero__bg-img"
+      />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content">
+      <div style="max-width: 720px;">
+        <!-- Badge -->
+        <div class="github-hero-badge">
+          <span class="material-symbols-outlined" style="font-size:14px;">terminal</span>
+          <span>Information Technology Department</span>
+        </div>
+        <h1 class="page-hero__title">Department GitHub Projects</h1>
+        <p class="page-hero__subtitle">Open-source student and faculty repositories — with code, documentation, and deployment guides.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <a href="index.html">Department</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <span class="current">GitHub Projects</span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILTER BAR ===== -->
+  <div class="github-filter-bar" role="search" aria-label="Filter and search projects">
+    <div class="github-filter-bar__inner">
+      <!-- Left: Menu + Search -->
+      <div class="github-filter-bar__left">
+        <button class="menu-trigger-btn" id="drawer-open-btn-2" aria-label="Open navigation menu">
+          <span class="material-symbols-outlined">menu</span>
+          <span>Menu</span>
+        </button>
+        <div class="github-filter-bar__search search-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input
+            id="github-search"
+            type="text"
+            class="search-input"
+            placeholder="Search GitHub repositories..."
+            aria-label="Search projects"
+          />
+        </div>
+      </div>
+      <!-- Right: Filter Chips -->
+      <div class="filter-chips" role="group" aria-label="Category filters">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="web development">Web Development</button>
+        <button class="filter-chip" data-filter="machine learning">Machine Learning</button>
+        <button class="filter-chip" data-filter="artificial intelligence">Artificial Intelligence</button>
+        <button class="filter-chip" data-filter="python">Python</button>
+        <button class="filter-chip" data-filter="react">React</button>
+        <button class="filter-chip" data-filter="android">Android</button>
+        <button class="filter-chip" data-filter="iot">IoT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content" class="github-main">
+
+    <!-- Project Grid – Real GitHub Profiles -->
+    <div class="github-grid card-grid" id="github-grid">
+
+      <!-- GitHub Profile 1: sujitvinu123 -->
+      <a href="https://github.com/sujitvinu123" target="_blank" rel="noopener noreferrer" class="project-card project-card--link" data-name="sujitvinu123">
+        <div class="project-card__thumbnail project-card__thumbnail--github" aria-label="sujitvinu123 GitHub profile">
+          <img src="https://avatars.githubusercontent.com/sujitvinu123?s=400" alt="sujitvinu123 avatar" class="project-card__gh-avatar" />
+          <div class="project-card__badge">
+            <span class="material-symbols-outlined">lock_open</span>
+            <span>Public</span>
+          </div>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">sujitvinu123</h3>
+            <span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:20px;">code</span>
+          </div>
+          <p class="project-card__desc">GitHub profile — explore repositories, contributions and open-source projects.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag--primary">GitHub</span>
+          </div>
+          <div class="project-card__footer">
+            <div class="project-card__author">
+              <div class="project-card__avatar-img">
+                <img src="https://avatars.githubusercontent.com/sujitvinu123?s=40" alt="" />
+              </div>
+              <div>
+                <p class="project-card__author-name">sujitvinu123</p>
+                <p class="project-card__author-date">github.com/sujitvinu123</p>
+              </div>
+            </div>
+            <span class="project-card__action">
+              View Profile <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- GitHub Profile 2: Siddharth-777 -->
+      <a href="https://github.com/Siddharth-777" target="_blank" rel="noopener noreferrer" class="project-card project-card--link" data-name="Siddharth-777">
+        <div class="project-card__thumbnail project-card__thumbnail--github" aria-label="Siddharth-777 GitHub profile">
+          <img src="https://avatars.githubusercontent.com/Siddharth-777?s=400" alt="Siddharth-777 avatar" class="project-card__gh-avatar" />
+          <div class="project-card__badge">
+            <span class="material-symbols-outlined">lock_open</span>
+            <span>Public</span>
+          </div>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">Siddharth-777</h3>
+            <span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:20px;">code</span>
+          </div>
+          <p class="project-card__desc">GitHub profile — explore repositories, contributions and open-source projects.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag--primary">GitHub</span>
+          </div>
+          <div class="project-card__footer">
+            <div class="project-card__author">
+              <div class="project-card__avatar-img">
+                <img src="https://avatars.githubusercontent.com/Siddharth-777?s=40" alt="" />
+              </div>
+              <div>
+                <p class="project-card__author-name">Siddharth-777</p>
+                <p class="project-card__author-date">github.com/Siddharth-777</p>
+              </div>
+            </div>
+            <span class="project-card__action">
+              View Profile <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- GitHub Profile 3: Saai343 -->
+      <a href="https://github.com/Saai343" target="_blank" rel="noopener noreferrer" class="project-card project-card--link" data-name="Saai343">
+        <div class="project-card__thumbnail project-card__thumbnail--github" aria-label="Saai343 GitHub profile">
+          <img src="https://avatars.githubusercontent.com/Saai343?s=400" alt="Saai343 avatar" class="project-card__gh-avatar" />
+          <div class="project-card__badge">
+            <span class="material-symbols-outlined">lock_open</span>
+            <span>Public</span>
+          </div>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">Saai343</h3>
+            <span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:20px;">code</span>
+          </div>
+          <p class="project-card__desc">GitHub profile — explore repositories, contributions and open-source projects.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag--primary">GitHub</span>
+          </div>
+          <div class="project-card__footer">
+            <div class="project-card__author">
+              <div class="project-card__avatar-img">
+                <img src="https://avatars.githubusercontent.com/Saai343?s=40" alt="" />
+              </div>
+              <div>
+                <p class="project-card__author-name">Saai343</p>
+                <p class="project-card__author-date">github.com/Saai343</p>
+              </div>
+            </div>
+            <span class="project-card__action">
+              View Profile <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- GitHub Profile 4: Sibi-ai167 -->
+      <a href="https://github.com/Sibi-ai167" target="_blank" rel="noopener noreferrer" class="project-card project-card--link" data-name="Sibi-ai167">
+        <div class="project-card__thumbnail project-card__thumbnail--github" aria-label="Sibi-ai167 GitHub profile">
+          <img src="https://avatars.githubusercontent.com/Sibi-ai167?s=400" alt="Sibi-ai167 avatar" class="project-card__gh-avatar" />
+          <div class="project-card__badge">
+            <span class="material-symbols-outlined">lock_open</span>
+            <span>Public</span>
+          </div>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">Sibi-ai167</h3>
+            <span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:20px;">code</span>
+          </div>
+          <p class="project-card__desc">GitHub profile — explore repositories, contributions and open-source projects.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag--primary">GitHub</span>
+          </div>
+          <div class="project-card__footer">
+            <div class="project-card__author">
+              <div class="project-card__avatar-img">
+                <img src="https://avatars.githubusercontent.com/Sibi-ai167?s=40" alt="" />
+              </div>
+              <div>
+                <p class="project-card__author-name">Sibi-ai167</p>
+                <p class="project-card__author-date">github.com/Sibi-ai167</p>
+              </div>
+            </div>
+            <span class="project-card__action">
+              View Profile <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- GitHub Profile 5: mohanakrishnan-03 -->
+      <a href="https://github.com/mohanakrishnan-03" target="_blank" rel="noopener noreferrer" class="project-card project-card--link" data-name="mohanakrishnan-03">
+        <div class="project-card__thumbnail project-card__thumbnail--github" aria-label="mohanakrishnan-03 GitHub profile">
+          <img src="https://avatars.githubusercontent.com/mohanakrishnan-03?s=400" alt="mohanakrishnan-03 avatar" class="project-card__gh-avatar" />
+          <div class="project-card__badge">
+            <span class="material-symbols-outlined">lock_open</span>
+            <span>Public</span>
+          </div>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">mohanakrishnan-03</h3>
+            <span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:20px;">code</span>
+          </div>
+          <p class="project-card__desc">GitHub profile — explore repositories, contributions and open-source projects.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag--primary">GitHub</span>
+          </div>
+          <div class="project-card__footer">
+            <div class="project-card__author">
+              <div class="project-card__avatar-img">
+                <img src="https://avatars.githubusercontent.com/mohanakrishnan-03?s=40" alt="" />
+              </div>
+              <div>
+                <p class="project-card__author-name">mohanakrishnan-03</p>
+                <p class="project-card__author-date">github.com/mohanakrishnan-03</p>
+              </div>
+            </div>
+            <span class="project-card__action">
+              View Profile <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- GitHub Profile 6: Smasher-stack -->
+      <a href="https://github.com/Smasher-stack" target="_blank" rel="noopener noreferrer" class="project-card project-card--link" data-name="Smasher-stack">
+        <div class="project-card__thumbnail project-card__thumbnail--github" aria-label="Smasher-stack GitHub profile">
+          <img src="https://avatars.githubusercontent.com/Smasher-stack?s=400" alt="Smasher-stack avatar" class="project-card__gh-avatar" />
+          <div class="project-card__badge">
+            <span class="material-symbols-outlined">lock_open</span>
+            <span>Public</span>
+          </div>
+        </div>
+        <div class="project-card__body">
+          <div class="project-card__title-row">
+            <h3 class="project-card__title">Smasher-stack</h3>
+            <span class="material-symbols-outlined" style="color:var(--color-secondary);font-size:20px;">code</span>
+          </div>
+          <p class="project-card__desc">GitHub profile — explore repositories, contributions and open-source projects.</p>
+          <div class="project-card__tags">
+            <span class="project-card__tag--primary">GitHub</span>
+          </div>
+          <div class="project-card__footer">
+            <div class="project-card__author">
+              <div class="project-card__avatar-img">
+                <img src="https://avatars.githubusercontent.com/Smasher-stack?s=40" alt="" />
+              </div>
+              <div>
+                <p class="project-card__author-name">Smasher-stack</p>
+                <p class="project-card__author-date">github.com/Smasher-stack</p>
+              </div>
+            </div>
+            <span class="project-card__action">
+              View Profile <span class="material-symbols-outlined" style="font-size:16px;">arrow_forward</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+    </div><!-- /.github-grid -->
+
+    <!-- No results message -->
+    <p id="github-no-results" style="display:none; text-align:center; color:var(--color-secondary); padding: 48px 0; font-family:var(--font-family);">
+      No projects match your search.
+    </p>
+
+    <!-- Pagination — driven dynamically by github.js -->
+    <nav class="pagination" id="github-pagination" aria-label="Project page navigation">
+      <button class="pagination-btn" id="github-pagination-prev" aria-label="Previous page" disabled>
+        <span class="material-symbols-outlined" style="font-size:18px;">chevron_left</span>
+      </button>
+      <!-- Page number buttons injected by github.js -->
+      <span id="github-pagination-numbers"></span>
+      <button class="pagination-btn" id="github-pagination-next" aria-label="Next page">
+        <span class="material-symbols-outlined" style="font-size:18px;">chevron_right</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <img src="images/logo.png" alt="St. Joseph's College Logo" class="site-footer__brand-logo" />
+        <div class="site-footer__brand-info">
+          <div class="site-footer__brand-name">St. Joseph's College<br/>Of Engineering</div>
+          <p class="site-footer__brand-desc">An Autonomous Institution</p>
+        </div>
+      </div>
+      <div class="site-footer__divider"></div>
+      <div class="site-footer__contact">
+        <a href="tel:04424501060" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon"><span class="material-symbols-outlined">call</span></span>
+          <span>044 - 24501060, 24501449</span>
+        </a>
+        <a href="mailto:jprstjosephs@stjosephs.ac.in" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon"><span class="material-symbols-outlined">mail</span></span>
+          <span>jprstjosephs@stjosephs.ac.in</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <p class="site-footer__copyright">All rights reserved St. Joseph's College of Engineering | Design by Website Development Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SHARED JAVASCRIPT ===== -->
+  <script src="js/main.js"></script>
+  <script src="js/github.js"></script>
+</body>
+</html>

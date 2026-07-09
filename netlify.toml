@@ -1,0 +1,12 @@
+# Netlify configuration for Engineering Hub
+# This is a static site — no build step needed
+
+[build]
+  publish = "."
+
+# Redirect all 404s to index.html for clean routing (optional)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = false

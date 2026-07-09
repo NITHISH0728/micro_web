@@ -1,0 +1,141 @@
+/* =========================================================
+   ENGINEERING HUB – NAVIGATION DRAWER STYLES
+   Single implementation used on all pages.
+   Slides in from the left on all screen sizes.
+   ========================================================= */
+
+/* --- Overlay Backdrop --- */
+#drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#drawer-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- Drawer Panel --- */
+#site-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  z-index: var(--z-drawer);
+  background-color: var(--color-surface-container-lowest);
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-drawer);
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#site-drawer.open {
+  transform: translateX(0);
+}
+
+/* --- Drawer Header --- */
+.drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.drawer__title {
+  font-size: var(--font-headline-md-size);
+  font-weight: var(--font-headline-md-weight);
+  line-height: var(--font-headline-md-lh);
+  color: var(--color-primary);
+  font-family: var(--font-family);
+}
+
+.drawer__close-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: var(--color-on-surface-variant);
+  background: transparent;
+  border: none;
+  transition: background-color 0.2s;
+}
+
+.drawer__close-btn:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+/* --- Drawer Navigation --- */
+.drawer__nav {
+  flex: 1;
+  padding: var(--space-md);
+  overflow-y: auto;
+}
+
+.drawer__nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.drawer__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-label-md-size);
+  font-weight: 600;
+  font-family: var(--font-family);
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+  letter-spacing: var(--font-label-md-ls);
+}
+
+.drawer__nav-item:hover {
+  background-color: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+}
+
+.drawer__nav-item.active {
+  background-color: rgba(158, 0, 0, 0.08);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.drawer__nav-item.active .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.drawer__nav-item .material-symbols-outlined {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+/* --- Drawer Footer --- */
+.drawer__footer {
+  padding: var(--space-md);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  flex-shrink: 0;
+}
+
+.drawer__footer-text {
+  font-size: var(--font-label-sm-size);
+  color: var(--color-secondary);
+  font-family: var(--font-family);
+}

@@ -1,0 +1,372 @@
+/* =========================================================
+   ENGINEERING HUB – KAGGLE DATASETS PAGE SPECIFIC STYLES
+   ========================================================= */
+
+/* --- Toolbar --- */
+.kaggle-toolbar {
+  position: sticky;
+  top: 107px;
+  z-index: var(--z-sticky);
+  background-color: rgba(251, 249, 248, 0.90);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: var(--space-sm) 0;
+  margin-bottom: var(--space-lg);
+}
+
+.kaggle-toolbar__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+@media (min-width: 1024px) {
+  .kaggle-toolbar__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.kaggle-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.kaggle-toolbar__search {
+  width: 100%;
+  max-width: 280px;
+}
+
+/* --- Main content wrapper --- */
+.kaggle-main {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 0 var(--space-gutter) var(--space-xl);
+}
+
+/* --- Dataset grid --- */
+.kaggle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .kaggle-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .kaggle-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* =========================================================
+   CARD CONSISTENCY – doc-cards match regular dataset-cards
+   ========================================================= */
+
+/* Ensure doc-card thumbnails match normal cards */
+.doc-card .dataset-card__thumbnail {
+  position: relative;
+}
+
+.doc-card .video-card__overlay {
+  background-color: rgba(0, 0, 0, 0.15);
+  transition: background-color 0.35s ease;
+}
+
+.doc-card:hover .video-card__overlay {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.doc-card .video-card__play-btn {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.doc-card:hover .video-card__play-btn {
+  opacity: 1;
+}
+
+.doc-card .video-card__play-icon {
+  box-shadow: 0 4px 16px rgba(158, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+
+.doc-card:hover .video-card__play-icon {
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   DOCUMENT VIEWER MODAL
+   ========================================================= */
+
+/* Modal backdrop */
+.doc-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.doc-modal.open {
+  opacity: 1;
+}
+
+.doc-modal__overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(9, 9, 11, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Modal container */
+.doc-modal__container {
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+  max-width: 860px;
+  max-height: 90vh;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.doc-modal.open .doc-modal__container {
+  transform: translateY(0) scale(1);
+}
+
+/* Maximized state */
+.doc-modal__container.maximized {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 767px) {
+  .doc-modal__container.maximized {
+    max-width: 100vw;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+}
+
+/* Header */
+.doc-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background-color: #fafaf9;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.doc-modal__title {
+  font-size: var(--font-label-md-size);
+  font-weight: 700;
+  color: #09090b;
+  font-family: var(--font-family);
+  margin: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Download button */
+.doc-modal__download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  border: 1px solid rgba(158, 0, 0, 0.25);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  text-decoration: none;
+  font-family: var(--font-family);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.doc-modal__download-btn:hover {
+  background-color: rgba(158, 0, 0, 0.04);
+}
+
+.doc-modal__download-btn .material-symbols-outlined {
+  font-size: 15px;
+}
+
+/* Maximize button */
+.doc-modal__maximize-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  font-family: var(--font-family);
+  cursor: pointer;
+  background: transparent;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.doc-modal__maximize-btn:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.doc-modal__maximize-btn .material-symbols-outlined {
+  font-size: 15px;
+}
+
+/* Close button */
+.doc-modal__close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+
+.doc-modal__close-btn:hover {
+  background-color: #f4f4f5;
+  transform: scale(1.05);
+}
+
+/* Scrollable body */
+.doc-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* Loading spinner */
+.doc-modal__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 64px;
+  color: var(--color-secondary);
+  font-family: var(--font-family);
+  font-size: 14px;
+}
+
+.doc-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(158, 0, 0, 0.15);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Document HTML content */
+.doc-modal__content {
+  padding: 32px 40px 40px;
+  font-family: var(--font-family);
+  font-size: 15px;
+  line-height: 1.75;
+  color: #09090b;
+}
+
+.doc-modal__content h1,
+.doc-modal__content h2,
+.doc-modal__content h3 {
+  font-weight: 700;
+  color: #09090b;
+  margin: 24px 0 8px;
+  line-height: 1.3;
+}
+
+.doc-modal__content h1 { font-size: 22px; }
+.doc-modal__content h2 { font-size: 18px; }
+.doc-modal__content h3 { font-size: 16px; }
+.doc-modal__content p { margin: 0 0 12px; }
+
+.doc-modal__content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.doc-modal__content th,
+.doc-modal__content td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.doc-modal__content th {
+  background-color: #fafaf9;
+  font-weight: 600;
+}
+
+.doc-modal__content img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.doc-modal__content strong { font-weight: 700; }
+
+.doc-modal__content ul,
+.doc-modal__content ol {
+  padding-left: 24px;
+  margin: 8px 0 12px;
+}
+
+.doc-modal__content li { margin-bottom: 4px; }
+
+body.modal-open { overflow: hidden; }

@@ -1,0 +1,60 @@
+/* =========================================================
+   ENGINEERING HUB – HOME PAGE SPECIFIC STYLES
+   ========================================================= */
+
+/* --- Main content wrapper ---
+   Remove top padding so content starts flush after the hero
+   with no blank white gap. Bottom padding kept for footer clearance. */
+.home-content {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 56px var(--space-gutter) var(--space-xl);
+}
+
+@media (max-width: 767px) {
+  .home-content {
+    padding: 36px var(--space-gutter) var(--space-xl);
+  }
+}
+
+/* --- Menu trigger bar --- */
+.menu-trigger-bar {
+  position: sticky;
+  top: calc(72px + 16px);
+  z-index: var(--z-sticky);
+  background-color: rgba(251, 249, 248, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 0;
+  margin-bottom: 32px;
+  border-radius: var(--radius-md);
+}
+
+/* --- Intro section --- */
+.home-intro {
+  max-width: 800px;
+  margin-bottom: 48px;
+}
+
+.home-intro__text {
+  font-size: var(--font-body-lg-size);
+  color: var(--color-on-surface-variant);
+  line-height: 1.8;
+  font-family: var(--font-family);
+  margin-top: var(--space-md);
+}
+
+/* --- Resource cards stack: uniform 40px gap between cards --- */
+.resource-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@media (max-width: 639px) {
+  .resource-cards-stack {
+    gap: 28px;
+  }
+}
+

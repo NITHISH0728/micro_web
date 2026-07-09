@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Videos – IT Department Resource Hub | St. Joseph's College of Engineering</title>
+  <meta name="description" content="Watch recorded seminars, technical workshops, and guest lectures from the Information Technology Department." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/videos.css" />
+</head>
+<body data-page="videos">
+
+  <!-- ===== NAVIGATION DRAWER OVERLAY ===== -->
+  <div id="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===== NAVIGATION DRAWER ===== -->
+  <aside id="site-drawer" role="navigation" aria-label="Site navigation">
+    <div class="drawer__header">
+      <span class="drawer__title">Navigation</span>
+      <button class="drawer__close-btn" id="drawer-close-btn" aria-label="Close navigation">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="drawer__nav">
+      <ul class="drawer__nav-list">
+        <li>
+          <a href="index.html" class="drawer__nav-item" data-nav="home">
+            <span class="material-symbols-outlined">home</span>
+            <span>🏠 Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="videos.html" class="drawer__nav-item active" data-nav="videos">
+            <span class="material-symbols-outlined">video_library</span>
+            <span>🎥 Videos</span>
+          </a>
+        </li>
+        <li>
+          <a href="kaggle.html" class="drawer__nav-item" data-nav="kaggle">
+            <span class="material-symbols-outlined">database</span>
+            <span>📊 Kaggle Datasets</span>
+          </a>
+        </li>
+        <li>
+          <a href="github.html" class="drawer__nav-item" data-nav="github">
+            <span class="material-symbols-outlined">code</span>
+            <span>💻 GitHub Projects</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="drawer__footer">
+      <p class="drawer__footer-text">B.Tech Information Technology</p>
+    </div>
+  </aside>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="main-header">
+    <div class="site-header__inner">
+      <!-- Brand -->
+      <div class="site-header__brand">
+        <img
+          src="images/logo.png"
+          alt="St. Joseph's College of Engineering Logo"
+          class="site-header__logo"
+        />
+        <div class="site-header__college">
+          <span class="site-header__college-name">St. Joseph's College of Engineering</span>
+          <span class="site-header__college-sub">(An Autonomous Institution)</span>
+          <span class="site-header__college-code">Counselling Code: 1317</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="index.html" class="site-header__nav-link">Home</a>
+        <a href="videos.html" class="site-header__nav-link active">Videos</a>
+        <a href="kaggle.html" class="site-header__nav-link">Kaggle Datasets</a>
+        <a href="github.html" class="site-header__nav-link">GitHub Projects</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="site-header__menu-btn" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="page-hero page-hero--full" aria-label="Videos page hero">
+    <div class="page-hero__bg">
+      <img
+        src="im/dept.jpeg"
+        alt="Department building"
+        class="page-hero__bg-img"
+      />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content">
+      <div style="max-width: 720px;">
+        <h1 class="page-hero__title">Department Videos</h1>
+        <p class="page-hero__subtitle">Recorded seminars, workshops &amp; guest lectures</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <a href="index.html">Department</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <span class="current">Videos</span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STICKY TOOLBAR ===== -->
+  <div class="videos-toolbar" role="search" aria-label="Filter and search videos">
+    <div class="videos-toolbar__inner">
+      <!-- Left: Menu + Filter Chips -->
+      <div class="videos-toolbar__left">
+        <button class="menu-trigger-btn" id="drawer-open-btn-2" aria-label="Open navigation menu">
+          <span class="material-symbols-outlined">menu</span>
+          <span>Menu</span>
+        </button>
+        <div class="filter-chips" role="group" aria-label="Category filters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="computer vision">Computer Vision</button>
+          <button class="filter-chip" data-filter="nlp">NLP</button>
+          <button class="filter-chip" data-filter="machine learning">Machine Learning</button>
+          <button class="filter-chip" data-filter="networking">Networking</button>
+          <button class="filter-chip" data-filter="security">Security</button>
+          <button class="filter-chip" data-filter="databases">Databases</button>
+          <button class="filter-chip" data-filter="web">Web</button>
+        </div>
+      </div>
+      <!-- Right: Search -->
+      <div class="videos-toolbar__right videos-toolbar__search">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input
+            id="videos-search"
+            type="text"
+            class="search-input"
+            placeholder="Search lectures, webinars..."
+            aria-label="Search videos"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content" class="videos-main">
+
+    <!-- Section heading -->
+    <div style="margin-bottom: 24px; margin-top: 8px;">
+      <h2 class="videos-heading">Department Videos</h2>
+    </div>
+
+    <!-- Video Grid -->
+    <div class="videos-grid card-grid" id="videos-grid">
+      <!-- Loading Skeletons -->
+      <div class="video-skeleton">
+        <div class="video-skeleton__thumbnail animate-pulse"></div>
+        <div class="video-skeleton__body">
+          <div class="video-skeleton__title animate-pulse"></div>
+          <div class="video-skeleton__desc animate-pulse"></div>
+          <div class="video-skeleton__meta animate-pulse"></div>
+        </div>
+      </div>
+      <div class="video-skeleton">
+        <div class="video-skeleton__thumbnail animate-pulse"></div>
+        <div class="video-skeleton__body">
+          <div class="video-skeleton__title animate-pulse"></div>
+          <div class="video-skeleton__desc animate-pulse"></div>
+          <div class="video-skeleton__meta animate-pulse"></div>
+        </div>
+      </div>
+      <div class="video-skeleton">
+        <div class="video-skeleton__thumbnail animate-pulse"></div>
+        <div class="video-skeleton__body">
+          <div class="video-skeleton__title animate-pulse"></div>
+          <div class="video-skeleton__desc animate-pulse"></div>
+          <div class="video-skeleton__meta animate-pulse"></div>
+        </div>
+      </div>
+
+    </div><!-- /.videos-grid -->
+
+    <!-- No results message -->
+    <p id="videos-no-results" style="display:none; text-align:center; color:var(--color-secondary); padding: 48px 0; font-family:var(--font-family);">
+      No videos match your search.
+    </p>
+
+    <!-- Pagination — rendered dynamically by videos.js -->
+    <nav class="pagination" id="videos-pagination" aria-label="Video page navigation">
+      <button class="pagination-btn" id="pagination-prev" aria-label="Previous page" disabled>
+        <span class="material-symbols-outlined" style="font-size:18px;">chevron_left</span>
+      </button>
+      <!-- Page number buttons injected here by JS -->
+      <span id="pagination-numbers"></span>
+      <button class="pagination-btn" id="pagination-next" aria-label="Next page">
+        <span class="material-symbols-outlined" style="font-size:18px;">chevron_right</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <img src="images/logo.png" alt="St. Joseph's College Logo" class="site-footer__brand-logo" />
+        <div class="site-footer__brand-info">
+          <div class="site-footer__brand-name">St. Joseph's College<br/>Of Engineering</div>
+          <p class="site-footer__brand-desc">An Autonomous Institution</p>
+        </div>
+      </div>
+      <div class="site-footer__divider"></div>
+      <div class="site-footer__contact">
+        <a href="tel:04424501060" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon"><span class="material-symbols-outlined">call</span></span>
+          <span>044 - 24501060, 24501449</span>
+        </a>
+        <a href="mailto:jprstjosephs@stjosephs.ac.in" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon"><span class="material-symbols-outlined">mail</span></span>
+          <span>jprstjosephs@stjosephs.ac.in</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <p class="site-footer__copyright">All rights reserved St. Joseph's College of Engineering | Design by Website Development Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== VIDEO MODAL ===== -->
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" style="display: none;">
+    <div class="video-modal__overlay"></div>
+    <div class="video-modal__container">
+      <button class="video-modal__close-btn" id="video-modal-close" aria-label="Close video player">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="video-modal__video-wrapper">
+        <iframe id="modal-iframe" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="video-modal__details">
+        <div class="video-modal__title-row">
+          <h3 id="modal-title" class="video-modal__title"></h3>
+          <span id="modal-staff" class="video-modal__staff"></span>
+        </div>
+        <p id="modal-desc" class="video-modal__desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SHARED JAVASCRIPT ===== -->
+  <script src="js/main.js"></script>
+  <script src="js/videos.js"></script>
+</body>
+</html>

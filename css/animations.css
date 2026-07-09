@@ -1,0 +1,175 @@
+/* =========================================================
+   ENGINEERING HUB – ANIMATIONS & TRANSITIONS
+   Hover effects, micro-animations, scroll shadows, slideshow.
+   ========================================================= */
+
+/* --- Header Scroll Shadow --- */
+.site-header.scrolled {
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.30);
+}
+
+/* --- Section Entry Fade (optional JS-driven) --- */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.5s ease both;
+}
+
+/* --- Staggered Cards --- */
+.card-grid > *:nth-child(1) { animation-delay: 0.05s; }
+.card-grid > *:nth-child(2) { animation-delay: 0.10s; }
+.card-grid > *:nth-child(3) { animation-delay: 0.15s; }
+.card-grid > *:nth-child(4) { animation-delay: 0.20s; }
+.card-grid > *:nth-child(5) { animation-delay: 0.25s; }
+.card-grid > *:nth-child(6) { animation-delay: 0.30s; }
+
+/* --- Link Arrow Hover (text + arrow gap) --- */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 0.2s ease;
+}
+
+.arrow-link:hover {
+  gap: 14px;
+}
+
+/* --- Smooth Focus Ring --- */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Social button float --- */
+.site-footer__social-btn,
+.btn-primary,
+.btn-outline {
+  will-change: transform;
+}
+
+/* --- Card lift readiness --- */
+.resource-card,
+.video-card,
+.dataset-card,
+.project-card {
+  will-change: transform, box-shadow;
+}
+
+/* --- Chip hover animation --- */
+.filter-chip {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.filter-chip:hover {
+  transform: translateY(-1px);
+}
+
+.filter-chip.active {
+  transform: none;
+}
+
+/* --- Nav link underline slide effect --- */
+.site-header__nav-link {
+  position: relative;
+}
+
+/* =========================================================
+   HOME HERO SLIDESHOW – Ken Burns Crossfade
+   3 images, 5s each = 15s total cycle.
+   Each image: 5s visible + 10s hidden.
+   ========================================================= */
+
+@keyframes heroSlide1 {
+  0%      { opacity: 1; transform: scale(1); }
+  28%     { opacity: 1; transform: scale(1.08); }
+  33.33%  { opacity: 0; transform: scale(1.08); }
+  94%     { opacity: 0; transform: scale(1); }
+  100%    { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heroSlide2 {
+  0%      { opacity: 0; transform: scale(1.05); }
+  28%     { opacity: 0; transform: scale(1); }
+  33.33%  { opacity: 1; transform: scale(1); }
+  61%     { opacity: 1; transform: scale(1.08); }
+  66.66%  { opacity: 0; transform: scale(1.08); }
+  100%    { opacity: 0; transform: scale(1.05); }
+}
+
+@keyframes heroSlide3 {
+  0%      { opacity: 0; transform: scale(1.05); }
+  61%     { opacity: 0; transform: scale(1); }
+  66.66%  { opacity: 1; transform: scale(1); }
+  94%     { opacity: 1; transform: scale(1.08); }
+  100%    { opacity: 0; transform: scale(1.08); }
+}
+
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-slideshow__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+}
+
+.hero-slideshow__img:nth-child(1) {
+  animation: heroSlide1 15s infinite ease-in-out;
+}
+
+.hero-slideshow__img:nth-child(2) {
+  animation: heroSlide2 15s infinite ease-in-out;
+}
+
+.hero-slideshow__img:nth-child(3) {
+  animation: heroSlide3 15s infinite ease-in-out;
+}
+
+/* =========================================================
+   HOME MENU SLIDE-LEFT ON DEEP SCROLL
+   ========================================================= */
+
+.menu-trigger-bar {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu-trigger-bar.scrolled-deep {
+  transform: translateX(-12px);
+}
+
+@media (max-width: 767px) {
+  .menu-trigger-bar.scrolled-deep {
+    transform: translateX(-6px);
+  }
+}
+
+/* --- Page transition (progressive enhancement) --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

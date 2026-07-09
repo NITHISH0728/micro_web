@@ -1,0 +1,535 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GitHub Projects | Engineering Hub</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary": "#ffffff",
+                    "surface": "#fbf9f8",
+                    "surface-variant": "#e4e2e2",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#5f5e5e",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "inverse-primary": "#ffb4a8",
+                    "surface-container-low": "#f5f3f3",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "on-surface": "#1b1c1c",
+                    "primary-fixed-dim": "#ffb4a8",
+                    "on-surface-variant": "#5e3f3a",
+                    "on-primary-container": "#ffdad4",
+                    "inverse-surface": "#303031",
+                    "primary-container": "#cc0000",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#e2dfde",
+                    "outline-variant": "#e8bdb6",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "outline": "#926e69",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#ffdad4",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#636565",
+                    "surface-container": "#efeded",
+                    "tertiary": "#4b4d4d",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-tint": "#c00000",
+                    "on-background": "#1b1c1c",
+                    "surface-bright": "#fbf9f8",
+                    "background": "#fbf9f8",
+                    "surface-dim": "#dbdad9",
+                    "surface-container-high": "#e9e8e7",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container-highest": "#e4e2e2",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#636262",
+                    "on-tertiary-container": "#e2e3e3",
+                    "on-primary-fixed-variant": "#930000",
+                    "primary": "#9e0000",
+                    "on-primary-fixed": "#410000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "container-max": "1280px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "lg": "48px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            background-color: rgba(158, 0, 0, 0.08);
+            color: #9e0000;
+            font-weight: 700;
+            border-left: 4px solid #9e0000;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #926e69;
+            border-radius: 10px;
+        }
+        .sidebar-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-[#000000] border-b border-white/10 fixed top-0 w-full z-50 sticky">
+<div class="flex flex-col w-full max-w-container-max mx-auto">
+<div class="flex justify-between items-center px-gutter py-4">
+<div class="flex items-center gap-4">
+<img alt="Logo" class="h-20 w-20 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdSo5bh_MM9PJEkRsd7jYICHe7RAuEr5cm-m044ibqJ4319uEMjSd5eN7XwXrtSnNRNvfvLBqNN-fdi75PLsQcTMEX7rBniQJJ65glyrru66Sp2B7wZQfZxCdLFZ8M140yMML9leTk0LnllhxWcc1I6TYPHWtwm2t75V8qRIS8JYxb73EKEoVM_bCQaxW1WIeswNJUOHP2kQoeVoU0R3_3c5iP4DpyYh0rfeVbfu6-aGuLqrjcXcbrGg">
+<div class="flex flex-col text-white">
+<span class="font-bold text-[22px] leading-tight">St. Joseph's College of Engineering</span>
+<span class="text-[14px] font-medium">(An Autonomous Institution)</span>
+<span class="text-[14px]">Counselling Code: 1317</span>
+</div>
+</div>
+<nav class="hidden lg:flex flex-wrap justify-end gap-x-[48px] gap-y-2 max-w-4xl">
+<a class="text-white hover:text-primary transition-colors text-[14px] font-semibold" href="#">Home</a>
+<a class="text-white hover:text-primary transition-colors text-[14px] font-semibold" href="#">Videos</a>
+<a class="text-white hover:text-primary transition-colors text-[14px] font-semibold" href="#">Datasets</a>
+<a class="text-primary transition-colors text-[14px] font-bold border-b-2 border-primary pb-1" href="#">GitHub Projects</a>
+</nav>
+</div>
+</div>
+</header>
+<!-- Side Navigation Shell (Hidden by default, slide in) -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 bg-surface shadow-xl z-40 sidebar-transition -translate-x-full border-r border-outline-variant" id="sidebar"><div class="p-md flex flex-col h-full">
+<div class="flex justify-between items-center mb-lg">
+<span class="font-headline-md text-headline-md text-primary">Navigation</span>
+<button class="material-symbols-outlined text-on-surface-variant" onclick="document.getElementById('sidebar').classList.add('-translate-x-full')">close</button>
+</div>
+<nav>
+<ul class="space-y-base">
+<li class="">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">🏠 Home</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined">video_library</span>
+<span class="font-label-md text-label-md">🎥 Videos</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined">database</span>
+<span class="font-label-md text-label-md">📊 Kaggle Datasets</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary-fixed/20 text-primary font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">code</span>
+<span class="font-label-md text-label-md">💻 GitHub Projects</span>
+</a>
+</li>
+</ul>
+</nav>
+</div></aside>
+<main class="flex-grow mt-32"><div class="max-w-container-max mx-auto px-gutter">
+<div class="sticky z-40 bg-background/80 backdrop-blur-sm py-4 -mx-4 px-4 rounded-lg mb-6 top-20">
+<button class="flex items-center gap-2 text-on-background hover:text-primary transition-colors" onclick="document.getElementById('sidebar').classList.remove('-translate-x-full')">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+<span class="font-label-md text-label-md uppercase tracking-widest">Menu</span>
+</button>
+</div>
+</div>
+<!-- Hero Section -->
+<section class="relative bg-inverse-surface py-16 overflow-hidden">
+<div class="relative px-gutter max-w-container-max mx-auto text-center">
+<div class="inline-flex items-center gap-2 bg-primary/20 text-primary-fixed border border-primary/30 px-4 py-1 rounded-full mb-6">
+<span class="material-symbols-outlined text-sm">terminal</span>
+<span class="font-label-sm">Information Technology Department</span>
+</div>
+<h2 class="font-display-lg text-display-lg mb-4 text-primary-container">Department GitHub Projects</h2>
+<p class="font-body-lg text-body-lg max-w-3xl mx-auto text-primary-container">
+                    Explore open-source projects, academic software, research implementations, mini projects, final year projects, and department repositories developed by students and faculty.
+                </p>
+</div>
+</section>
+<!-- Search & Filter Controls -->
+<section class="bg-surface py-lg border-b border-outline-variant sticky top-16 z-30">
+<div class="px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row gap-6 items-center md:justify-end">
+<!-- Search -->
+<div class="relative md:max-w-md group md:w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-secondary">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition-all" placeholder="Search GitHub repositories..." type="text">
+</div>
+<!-- Filter Chips -->
+<div class="overflow-x-auto flex items-center gap-3 pb-2 md:pb-0 custom-scrollbar w-auto flex-nowrap">
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full font-label-md whitespace-nowrap">All</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">Web Development</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">Machine Learning</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">Artificial Intelligence</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">Python</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">React</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">Android</button>
+<button class="bg-surface-container border border-outline-variant text-on-surface hover:border-primary hover:text-primary transition-all px-4 py-2 rounded-full font-label-md whitespace-nowrap">IoT</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Project Grid -->
+<section class="py-xl px-gutter max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project Card 1 -->
+<div class="project-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all cursor-pointer group">
+<div class="h-48 bg-cover bg-center border-b border-outline-variant relative" data-alt="A clean, professional mockup of a web application dashboard with data visualization charts and code snippets, styled in a minimalist aesthetic with high-contrast red and white tones to match a modern engineering college's visual identity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCTcQ5a9exChhGOdGqL82Zv_sIiwCl8u74AbNIjNoFRNTmq9xnCFd4sYgpU3QQfMqCJVwElOcZ5oaYhsFsmOLBLmZG4m6Gmnez70MkK5NHp0aGrs5YFiSsUv_I0iDm42nCCsdmAfJUk-uyBnqFIxhE3lhWrwaCKru3yBYX1oXOY7cBBBJ1XkKDD3daldca5BmYsDLr88IQ40leFuLsnx3AD6P-M-zBv0dvFEa3adO7zhD9zUGCePJwVeQ')">
+<div class="absolute top-4 right-4 bg-surface-lowest/90 backdrop-blur-sm border border-outline-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-600">lock_open</span>
+<span class="font-label-sm text-on-surface">Public</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-headline-md text-primary group-hover:underline">Intelligent Traffic System</h3>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<p class="text-secondary font-body-md line-clamp-2 mb-4">
+                            An AI-powered real-time traffic management system using computer vision to optimize signal timings and detect violations.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-primary/5 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded border border-primary/20">Python</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">OpenCV</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">TensorFlow</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs">AS</div>
+<div>
+<p class="font-label-sm text-on-surface">Arjun Sharma</p>
+<p class="text-[10px] text-secondary">Updated 2 days ago</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                                View Repository <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="project-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all cursor-pointer group">
+<div class="h-48 bg-cover bg-center border-b border-outline-variant relative" data-alt="A macro shot of a complex circuit board with glowing red LED traces and stylized digital nodes, representing a hardware-integrated software project. The image is captured with shallow depth of field and professional studio lighting for an authoritative engineering feel." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdWdx2Tc7VKg4NjMk50qk-2UMKI2LMK2JxhGuMPOq_IrOBWaoMmCBGMGQf6rLOiiSJSyIFPIRJIZQ2T3b5xnbMuJPW1VYu-AP2Pqjb1PuaxJ-eLd1FgB6GC9qPVEbNsYg9Q4btw2eOqPcONDeR64zKw7DBSlTCvYVWecskixky9w5ZoVc4GTPDvNJFReOPjiWyS7XD_ZK_eGS-fbUxUM2A6ygQj8zTN0PlWH_X5I0P7IPHGaefUMFCwg')">
+<div class="absolute top-4 right-4 bg-surface-lowest/90 backdrop-blur-sm border border-outline-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-600">lock_open</span>
+<span class="font-label-sm text-on-surface">Public</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-headline-md text-primary group-hover:underline">Blockchain Portal</h3>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<p class="text-secondary font-body-md line-clamp-2 mb-4">
+                            Decentralized academic credential verification system built on Ethereum, ensuring tamper-proof degree certification.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-primary/5 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded border border-primary/20">Solidity</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Next.js</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Web3.js</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs">PK</div>
+<div>
+<p class="font-label-sm text-on-surface">Priya Krishnan</p>
+<p class="text-[10px] text-secondary">Updated 1 week ago</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                                View Repository <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="project-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all cursor-pointer group">
+<div class="h-48 bg-cover bg-center border-b border-outline-variant relative" data-alt="Abstract representation of mobile application UI elements floating in a 3D digital space, featuring glassmorphism surfaces and subtle red glowing accents. The lighting is soft and ambient, creating a high-end corporate tech atmosphere for an academic resource portal." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD0PZdnkQDZivk0kPZPJWPpwd-0ketjih5ASayXxjJZaI4JCQnRMvVnprEZQlPcvO4XAjD90P7AO93OJQtu5oSOBXix-8r4z4tHbbkWpVRDU4P3hi8XrFa65-rs7pxUhgc1shBjK9s819uIjoNi97L-kWOOw3E6AM_m4yK3I2onnBl0Uir_0tL2r9AARmA80_Qcqni0-FJ7KhnpThmDh48VL0l4rHi6qipV1LoS2QSYMBQ8O-HR3SLU3g')">
+<div class="absolute top-4 right-4 bg-surface-lowest/90 backdrop-blur-sm border border-outline-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-600">lock_open</span>
+<span class="font-label-sm text-on-surface">Public</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-headline-md text-primary group-hover:underline">Campus Connect App</h3>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<p class="text-secondary font-body-md line-clamp-2 mb-4">
+                            A cross-platform mobile application for internal college communication, event tracking, and student attendance.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-primary/5 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded border border-primary/20">Flutter</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Firebase</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Dart</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs">RV</div>
+<div>
+<p class="font-label-sm text-on-surface">Rahul Verma</p>
+<p class="text-[10px] text-secondary">Updated yesterday</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                                View Repository <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 4 -->
+<div class="project-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all cursor-pointer group">
+<div class="h-48 bg-cover bg-center border-b border-outline-variant relative" data-alt="A professional visualization of cyber security network nodes being scanned, with digital locks and firewall icons in a clean technical diagram style. The color scheme is dominated by white and light gray, with sharp red highlights for critical nodes, fitting the engineering college brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA5dOJ15qcmm5Nt2vEJU8dZwyVKXMh4dfr5tqQL8qoEeF8x5Nby0bX1bkk1MxNVRnD5C2b6-2f5EQouF8O3i9sj7SQ30Ul3bEu64wRSAxe6obK982VZsiDQnauNZ9KTSLimO3wDt-Q1uqusf-BrnKKcoD0TxGtCaLBmqaUnbdtPbaGyZ5P0ogPa2v6kUzCv17Q8edgArtDwTy8ZNsDYyKy_lfapQIuuffCen0wrCwUYvwu6pXI5BNu0dQ')">
+<div class="absolute top-4 right-4 bg-surface-lowest/90 backdrop-blur-sm border border-outline-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-600">lock_open</span>
+<span class="font-label-sm text-on-surface">Public</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-headline-md text-primary group-hover:underline">Cyber IDS Engine</h3>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<p class="text-secondary font-body-md line-clamp-2 mb-4">
+                            Intrusion Detection System utilizing deep learning for identifying network anomalies and preventing zero-day exploits.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-primary/5 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded border border-primary/20">Java</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Snort</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Weka</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs">SK</div>
+<div>
+<p class="font-label-sm text-on-surface">S. Karthik (AP)</p>
+<p class="text-[10px] text-secondary">Updated 3 days ago</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                                View Repository <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 5 -->
+<div class="project-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all cursor-pointer group">
+<div class="h-48 bg-cover bg-center border-b border-outline-variant relative" data-alt="High-tech medical visualization of 3D MRI scans being analyzed by neural network paths. The aesthetic is clean, academic, and innovative, using a clinical white background and precise red graphical overlays to denote data points." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB59l8bzfpixXxcoI3PUcJpWgDl2ek05s0xOo-hLKITr9-MPwS0GMQeT1LfKyt8psI7cefL4bfG_DF3C3j0qqR_6_2eDg_o4vBRlDduD2_e47V9V4gMDgNIzngzYGZAgCExuTYimmZiUoRT1rwWzzMbpHoR_XN0Q7foydBNGkr2yWvswG_3ZGQei6q6RwdePX9ny-JgBZeyA_l6tJg8vga713IsO12lJbWPgPeXOwFOybbp_GNDlKTxLQ')">
+<div class="absolute top-4 right-4 bg-surface-lowest/90 backdrop-blur-sm border border-outline-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-600">lock_open</span>
+<span class="font-label-sm text-on-surface">Public</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-headline-md text-primary group-hover:underline">HealthCare AI</h3>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<p class="text-secondary font-body-md line-clamp-2 mb-4">
+                            Advanced diagnostic tool using CNN architectures to identify pathologies in chest X-rays with high precision.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-primary/5 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded border border-primary/20">Python</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">PyTorch</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Flask</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs">MA</div>
+<div>
+<p class="font-label-sm text-on-surface">M. Anitha (P)</p>
+<p class="text-[10px] text-secondary">Updated 5 days ago</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                                View Repository <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Project Card 6 -->
+<div class="project-card bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col transition-all cursor-pointer group">
+<div class="h-48 bg-cover bg-center border-b border-outline-variant relative" data-alt="A schematic 3D view of an automated smart home or factory floor with sensor icons connected via dotted data streams. The rendering is in a clean engineering style with technical precision and subtle red glowing hotspots." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtFamScf8X_qENf0EYk4PDO9qAQUFSCM1nIn77OI6ICbo2PQORLteEU8o0bH7HpqMvR0f_AGijZG0MfwLwsZqh6Z2PRCGd5BoIDLWlHlZhmjuymEi-DNKkoDafEvpXyugqbyVfPuopQfZupnlpcQqZkSFqym9yw38NAEHzrm6EaY04WG9kqINz_VoSdPoIAVmWckr24TfH4O08MGgLYEQgv-3p9o87BqKYrTN5MNkO3nplLKJ-ojJAUA')">
+<div class="absolute top-4 right-4 bg-surface-lowest/90 backdrop-blur-sm border border-outline-variant px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-green-600">lock_open</span>
+<span class="font-label-sm text-on-surface">Public</span>
+</div>
+</div>
+<div class="p-md flex flex-col flex-grow">
+<div class="flex items-start justify-between mb-2">
+<h3 class="font-headline-md text-primary group-hover:underline">IoT Asset Tracker</h3>
+<span class="material-symbols-outlined text-secondary">terminal</span>
+</div>
+<p class="text-secondary font-body-md line-clamp-2 mb-4">
+                            Real-time asset tracking and monitoring system using ESP32 nodes and a central dashboard for industrial inventory.
+                        </p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-primary/5 text-primary text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded border border-primary/20">C++</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">Node-RED</span>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-medium px-2 py-1 rounded">MQTT</span>
+</div>
+<div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-xs">JS</div>
+<div>
+<p class="font-label-sm text-on-surface">John Samuel</p>
+<p class="text-[10px] text-secondary">Updated 10 days ago</p>
+</div>
+</div>
+<button class="text-primary font-label-md flex items-center gap-1 group-hover:gap-2 transition-all">
+                                View Repository <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex items-center justify-center gap-2">
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 rounded-lg bg-primary text-on-primary font-label-md flex items-center justify-center">1</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container font-label-md">2</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container font-label-md">3</button>
+<span class="px-2 text-secondary">...</span>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container font-label-md">12</button>
+<button class="w-10 h-10 rounded-lg border border-outline-variant flex items-center justify-center hover:bg-surface-container transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface border-t border-tertiary-container">
+<div class="w-full py-xl px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between gap-8">
+<div class="flex flex-col gap-4">
+<h3 class="font-label-md text-label-md font-bold text-surface-lowest uppercase tracking-wider">Engineering Hub</h3>
+<p class="text-secondary-fixed-dim max-w-xs font-label-sm">
+                    Empowering the next generation of engineers through shared resources, open-source innovation, and academic collaboration.
+                </p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col gap-3">
+<h4 class="text-surface-lowest font-bold text-label-sm">Resources</h4>
+<a class="text-secondary-fixed-dim hover:text-surface-lowest text-label-sm transition-colors duration-200" href="#">Videos</a>
+<a class="text-secondary-fixed-dim hover:text-surface-lowest text-label-sm transition-colors duration-200" href="#">Datasets</a>
+<a class="text-secondary-fixed-dim hover:text-surface-lowest text-label-sm transition-colors duration-200" href="#">GitHub</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-surface-lowest font-bold text-label-sm">Contact Us</h4>
+<a class="text-secondary-fixed-dim hover:text-surface-lowest text-label-sm transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="text-secondary-fixed-dim hover:text-surface-lowest text-label-sm transition-colors duration-200" href="#">Accessibility</a>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-surface-lowest font-bold text-label-sm">Legal</h4>
+<a class="text-secondary-fixed-dim hover:text-surface-lowest text-label-sm transition-colors duration-200" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+<div class="px-gutter max-w-container-max mx-auto border-t border-tertiary-container/30 py-6 text-center md:text-left">
+<p class="text-secondary-fixed-dim font-label-sm">© 2024 College of Engineering. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        let sidebarOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            sidebarOpen = !sidebarOpen;
+            if (sidebarOpen) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', (e) => {
+            if (sidebarOpen && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                sidebarOpen = false;
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Simple project search interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.project-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const desc = card.querySelector('p').textContent.toLowerCase();
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+
+</body></html>

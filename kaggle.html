@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaggle Datasets – IT Department Resource Hub | St. Joseph's College of Engineering</title>
+  <meta name="description" content="Explore AI and Machine Learning datasets curated by the Information Technology Department for research and academic projects." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/kaggle.css" />
+
+  <!-- mammoth.js: client-side DOCX → HTML converter (no server needed) -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+
+  <style>
+    /* Rendered document typography inside the modal */
+    #doc-modal-content h1,
+    #doc-modal-content h2,
+    #doc-modal-content h3,
+    #doc-modal-content h4 {
+      font-family: var(--font-family);
+      color: var(--color-primary);
+      margin: 20px 0 8px;
+      line-height: 1.3;
+    }
+    #doc-modal-content h1 { font-size: 22px; font-weight: 800; }
+    #doc-modal-content h2 { font-size: 18px; font-weight: 700; }
+    #doc-modal-content h3 { font-size: 16px; font-weight: 700; }
+    #doc-modal-content h4 { font-size: 14px; font-weight: 600; }
+    #doc-modal-content p {
+      font-family: var(--font-family);
+      font-size: 14px;
+      line-height: 1.8;
+      color: #2d2d2d;
+      margin: 0 0 12px;
+    }
+    #doc-modal-content strong { font-weight: 700; color: #1a1a1a; }
+    #doc-modal-content em    { font-style: italic; color: #444; }
+    #doc-modal-content ul,
+    #doc-modal-content ol {
+      font-family: var(--font-family);
+      font-size: 14px;
+      line-height: 1.8;
+      color: #2d2d2d;
+      padding-left: 24px;
+      margin: 0 0 12px;
+    }
+    #doc-modal-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+      font-family: var(--font-family);
+    }
+    #doc-modal-content th {
+      background: rgba(158, 0, 0, 0.07);
+      color: var(--color-primary);
+      font-weight: 700;
+      padding: 8px 12px;
+      border: 1px solid rgba(0,0,0,0.1);
+      text-align: left;
+    }
+    #doc-modal-content td {
+      padding: 7px 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      color: #333;
+    }
+    #doc-modal-content tr:nth-child(even) td {
+      background: rgba(0,0,0,0.02);
+    }
+    #doc-modal-content img {
+      max-width: 100%;
+      height: auto;
+      margin: 12px 0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body data-page="kaggle">
+
+  <!-- ===== NAVIGATION DRAWER OVERLAY ===== -->
+  <div id="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===== NAVIGATION DRAWER ===== -->
+  <aside id="site-drawer" role="navigation" aria-label="Site navigation">
+    <div class="drawer__header">
+      <span class="drawer__title">Navigation</span>
+      <button class="drawer__close-btn" id="drawer-close-btn" aria-label="Close navigation">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="drawer__nav">
+      <ul class="drawer__nav-list">
+        <li>
+          <a href="index.html" class="drawer__nav-item" data-nav="home">
+            <span class="material-symbols-outlined">home</span>
+            <span>🏠 Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="videos.html" class="drawer__nav-item" data-nav="videos">
+            <span class="material-symbols-outlined">video_library</span>
+            <span>🎥 Videos</span>
+          </a>
+        </li>
+        <li>
+          <a href="kaggle.html" class="drawer__nav-item active" data-nav="kaggle">
+            <span class="material-symbols-outlined">database</span>
+            <span>📊 Kaggle Datasets</span>
+          </a>
+        </li>
+        <li>
+          <a href="github.html" class="drawer__nav-item" data-nav="github">
+            <span class="material-symbols-outlined">code</span>
+            <span>💻 GitHub Projects</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="drawer__footer">
+      <p class="drawer__footer-text">B.Tech Information Technology</p>
+    </div>
+  </aside>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="main-header">
+    <div class="site-header__inner">
+      <!-- Brand -->
+      <div class="site-header__brand">
+        <img
+          src="images/logo.png"
+          alt="St. Joseph's College of Engineering Logo"
+          class="site-header__logo"
+        />
+        <div class="site-header__college">
+          <span class="site-header__college-name">St. Joseph's College of Engineering</span>
+          <span class="site-header__college-sub">(An Autonomous Institution)</span>
+          <span class="site-header__college-code">Counselling Code: 1317</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="index.html" class="site-header__nav-link">Home</a>
+        <a href="videos.html" class="site-header__nav-link">Videos</a>
+        <a href="kaggle.html" class="site-header__nav-link active">Kaggle Datasets</a>
+        <a href="github.html" class="site-header__nav-link">GitHub Projects</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="site-header__menu-btn" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="page-hero page-hero--full" aria-label="Kaggle Datasets page hero">
+    <div class="page-hero__bg">
+      <img
+        src="im/kag.png"
+        alt="Kaggle datasets analytics background"
+        class="page-hero__bg-img"
+      />
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content">
+      <div style="max-width: 720px;">
+        <h1 class="page-hero__title">Kaggle Datasets</h1>
+        <p class="page-hero__subtitle">AI &amp; ML research datasets for academic projects</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <a href="index.html">Department</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <span class="current">Kaggle Datasets</span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STICKY TOOLBAR ===== -->
+  <div class="kaggle-toolbar" role="search" aria-label="Filter and search datasets">
+    <div class="kaggle-toolbar__inner">
+      <!-- Left: Menu + Filter Chips -->
+      <div class="kaggle-toolbar__left">
+        <button class="menu-trigger-btn" id="drawer-open-btn-2" aria-label="Open navigation menu">
+          <span class="material-symbols-outlined">menu</span>
+          <span>Menu</span>
+        </button>
+        <div class="filter-chips" role="group" aria-label="Category filters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="computer vision">Computer Vision</button>
+          <button class="filter-chip" data-filter="nlp">NLP</button>
+          <button class="filter-chip" data-filter="ml">ML</button>
+          <button class="filter-chip" data-filter="healthcare">Healthcare</button>
+          <button class="filter-chip" data-filter="finance">Finance</button>
+        </div>
+      </div>
+      <!-- Right: Search -->
+      <div class="kaggle-toolbar__search">
+        <div class="search-wrapper">
+          <span class="material-symbols-outlined search-icon">search</span>
+          <input
+            id="kaggle-search"
+            type="text"
+            class="search-input"
+            placeholder="Search datasets..."
+            aria-label="Search datasets"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content" class="kaggle-main">
+
+    <!-- Dataset Grid -->
+    <div class="kaggle-grid card-grid" id="kaggle-grid">
+
+      <!-- Dataset Card 1 – REAL: CAFA6 Lumex Report -->
+      <div class="dataset-card doc-card" data-doc="CAFA6_Lumex_Report.docx" role="button" tabindex="0" style="cursor:pointer;">
+        <div class="dataset-card__thumbnail">
+          <img
+            src="im/kag.png"
+            alt="CAFA6 Lumex Report"
+            style="object-position: 0% 0%;"
+          />
+          <div class="video-card__overlay"></div>
+          <div class="video-card__play-btn" aria-hidden="true">
+            <div class="video-card__play-icon">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:24px;">article</span>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card__body">
+          <div class="dataset-card__header">
+            <h3 class="dataset-card__title">CAFA6 Lumex Report</h3>
+            <span class="dataset-card__badge">Report</span>
+          </div>
+          <p class="dataset-card__desc">CAFA6 Lumex analysis report — detailed findings and methodology for the Lumex dataset competition challenge.</p>
+          <div class="dataset-card__meta">
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">description</span> DOCX
+            </span>
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">open_in_new</span> Open Report
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset Card 2 – REAL: Lumex Polymer Prediction Report -->
+      <div class="dataset-card doc-card" data-doc="Lumex_Polymer_Prediction_Report.docx" role="button" tabindex="0" style="cursor:pointer;">
+        <div class="dataset-card__thumbnail">
+          <img
+            src="im/kag.png"
+            alt="Lumex Polymer Prediction Report"
+            style="object-position: 20% 0%;"
+          />
+          <div class="video-card__overlay"></div>
+          <div class="video-card__play-btn" aria-hidden="true">
+            <div class="video-card__play-icon">
+              <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;font-size:24px;">article</span>
+            </div>
+          </div>
+        </div>
+        <div class="dataset-card__body">
+          <div class="dataset-card__header">
+            <h3 class="dataset-card__title">Lumex Polymer Prediction</h3>
+            <span class="dataset-card__badge">Report</span>
+          </div>
+          <p class="dataset-card__desc">Polymer property prediction report using machine learning models for the Lumex competition — results and analysis.</p>
+          <div class="dataset-card__meta">
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">description</span> DOCX
+            </span>
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">open_in_new</span> Open Report
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dataset Card 3 -->
+      <a href="https://www.kaggle.com/datasets?search=agriculture" target="_blank" rel="noopener noreferrer" class="dataset-card">
+        <div class="dataset-card__thumbnail">
+          <img
+            src="im/kag.png"
+            alt="Agriculture Crop Images Dataset"
+            style="object-position: 40% 0%;"
+          />
+        </div>
+        <div class="dataset-card__body">
+          <div class="dataset-card__header">
+            <h3 class="dataset-card__title">Agriculture: Crop Images</h3>
+            <span class="dataset-card__badge">Dataset</span>
+          </div>
+          <p class="dataset-card__desc">Aerial imagery for yield prediction and crop health monitoring.</p>
+          <div class="dataset-card__meta">
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">database</span> 5.1 GB
+            </span>
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">description</span> 8,400 files
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Dataset Card 4 -->
+      <a href="https://www.kaggle.com/datasets?search=computer+vision" target="_blank" rel="noopener noreferrer" class="dataset-card">
+        <div class="dataset-card__thumbnail">
+          <img
+            src="im/kag.png"
+            alt="Computer Vision Object Detection Dataset"
+            style="object-position: 60% 0%;"
+          />
+        </div>
+        <div class="dataset-card__body">
+          <div class="dataset-card__header">
+            <h3 class="dataset-card__title">Computer Vision: Object Detection</h3>
+            <span class="dataset-card__badge">Dataset</span>
+          </div>
+          <p class="dataset-card__desc">Images with labeled objects and classes for autonomous systems.</p>
+          <div class="dataset-card__meta">
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">database</span> 12.3 GB
+            </span>
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">description</span> 50,000 files
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Dataset Card 5 -->
+      <a href="https://www.kaggle.com/datasets?search=nlp" target="_blank" rel="noopener noreferrer" class="dataset-card">
+        <div class="dataset-card__thumbnail">
+          <img
+            src="im/kag.png"
+            alt="NLP Text Dataset"
+            style="object-position: 80% 0%;"
+          />
+        </div>
+        <div class="dataset-card__body">
+          <div class="dataset-card__header">
+            <h3 class="dataset-card__title">NLP: Text Corpus</h3>
+            <span class="dataset-card__badge">Dataset</span>
+          </div>
+          <p class="dataset-card__desc">Language models and text corpora for sentiment analysis and translation.</p>
+          <div class="dataset-card__meta">
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">database</span> 1.1 GB
+            </span>
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">description</span> 200 files
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Dataset Card 6 -->
+      <a href="https://www.kaggle.com/datasets?search=deep+learning" target="_blank" rel="noopener noreferrer" class="dataset-card">
+        <div class="dataset-card__thumbnail">
+          <img
+            src="im/kag.png"
+            alt="Deep Learning Neural Network Dataset"
+            style="object-position: 100% 0%;"
+          />
+        </div>
+        <div class="dataset-card__body">
+          <div class="dataset-card__header">
+            <h3 class="dataset-card__title">Deep Learning: Network Visualizations</h3>
+            <span class="dataset-card__badge">Dataset</span>
+          </div>
+          <p class="dataset-card__desc">Pre-processed data for training and visualizing neural network architectures.</p>
+          <div class="dataset-card__meta">
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">database</span> 3.7 GB
+            </span>
+            <span class="dataset-card__meta-item">
+              <span class="material-symbols-outlined">description</span> 5,000 files
+            </span>
+          </div>
+        </div>
+      </a>
+
+    </div><!-- /.kaggle-grid -->
+
+    <!-- No results message -->
+    <p id="kaggle-no-results" style="display:none; text-align:center; color:var(--color-secondary); padding: 48px 0; font-family:var(--font-family);">
+      No datasets match your search.
+    </p>
+
+    <!-- Pagination -->
+    <nav class="pagination" aria-label="Dataset page navigation">
+      <button class="pagination-btn" aria-label="Previous page">
+        <span class="material-symbols-outlined" style="font-size:18px;">chevron_left</span>
+      </button>
+      <button class="pagination-btn active" aria-current="page" aria-label="Page 1">1</button>
+      <button class="pagination-btn" aria-label="Page 2">2</button>
+      <button class="pagination-btn" aria-label="Page 3">3</button>
+      <button class="pagination-btn" aria-label="Next page">
+        <span class="material-symbols-outlined" style="font-size:18px;">chevron_right</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <img src="images/logo.png" alt="St. Joseph's College Logo" class="site-footer__brand-logo" />
+        <div class="site-footer__brand-info">
+          <div class="site-footer__brand-name">St. Joseph's College<br/>Of Engineering</div>
+          <p class="site-footer__brand-desc">An Autonomous Institution</p>
+        </div>
+      </div>
+      <div class="site-footer__divider"></div>
+      <div class="site-footer__contact">
+        <a href="tel:04424501060" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon"><span class="material-symbols-outlined">call</span></span>
+          <span>044 - 24501060, 24501449</span>
+        </a>
+        <a href="mailto:jprstjosephs@stjosephs.ac.in" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon"><span class="material-symbols-outlined">mail</span></span>
+          <span>jprstjosephs@stjosephs.ac.in</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <p class="site-footer__copyright">All rights reserved St. Joseph's College of Engineering | Design by Website Development Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== DOCUMENT VIEWER MODAL ===== -->
+  <div id="doc-modal" class="doc-modal" role="dialog" aria-modal="true" style="display:none;">
+    <div class="doc-modal__overlay" id="doc-modal-overlay"></div>
+    <div class="doc-modal__container" id="doc-modal-container">
+      <div class="doc-modal__header">
+        <h3 id="doc-modal-title" class="doc-modal__title"></h3>
+        <div class="doc-modal__actions">
+          <a id="doc-modal-download" class="doc-modal__download-btn" download>
+            <span class="material-symbols-outlined">download</span>
+            Download
+          </a>
+          <button id="doc-modal-maximize" class="doc-modal__maximize-btn" aria-label="Maximize document viewer">
+            <span class="material-symbols-outlined">open_in_full</span>
+            <span class="doc-modal__maximize-label">Maximize</span>
+          </button>
+          <button id="doc-modal-close" class="doc-modal__close-btn" aria-label="Close document">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="doc-modal__body" id="doc-modal-body">
+        <div class="doc-modal__loading" id="doc-modal-loading">
+          <div class="doc-spinner"></div>
+          <p>Loading document...</p>
+        </div>
+        <div id="doc-modal-content" class="doc-modal__content"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SHARED JAVASCRIPT ===== -->
+  <script src="js/main.js"></script>
+  <script src="js/kaggle.js"></script>
+
+  <!-- Maximize button UI toggle (no business logic modification) -->
+  <script>
+    (function() {
+      var maxBtn = document.getElementById('doc-modal-maximize');
+      var container = document.getElementById('doc-modal-container');
+      if (!maxBtn || !container) return;
+      var icon = maxBtn.querySelector('.material-symbols-outlined');
+      var label = maxBtn.querySelector('.doc-modal__maximize-label');
+      maxBtn.addEventListener('click', function() {
+        var isMax = container.classList.toggle('maximized');
+        icon.textContent = isMax ? 'close_fullscreen' : 'open_in_full';
+        label.textContent = isMax ? 'Restore' : 'Maximize';
+      });
+    })();
+  </script>
+</body>
+</html>

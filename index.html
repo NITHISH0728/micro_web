@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home – IT Department Resource Hub | St. Joseph's College of Engineering</title>
+  <meta name="description" content="The centralized resource hub for the B.Tech Information Technology Department at St. Joseph's College of Engineering. Access videos, Kaggle datasets, and GitHub projects." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+
+  <!-- Shared CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/drawer.css" />
+  <link rel="stylesheet" href="css/hero.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <link rel="stylesheet" href="css/footer.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+
+  <!-- Page-specific CSS -->
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body data-page="home">
+
+  <!-- ===== NAVIGATION DRAWER OVERLAY ===== -->
+  <div id="drawer-overlay" aria-hidden="true"></div>
+
+  <!-- ===== NAVIGATION DRAWER ===== -->
+  <aside id="site-drawer" role="navigation" aria-label="Site navigation">
+    <div class="drawer__header">
+      <span class="drawer__title">Navigation</span>
+      <button class="drawer__close-btn" id="drawer-close-btn" aria-label="Close navigation">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="drawer__nav">
+      <ul class="drawer__nav-list">
+        <li>
+          <a href="index.html" class="drawer__nav-item active" data-nav="home">
+            <span class="material-symbols-outlined">home</span>
+            <span>🏠 Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="videos.html" class="drawer__nav-item" data-nav="videos">
+            <span class="material-symbols-outlined">video_library</span>
+            <span>🎥 Videos</span>
+          </a>
+        </li>
+        <li>
+          <a href="kaggle.html" class="drawer__nav-item" data-nav="kaggle">
+            <span class="material-symbols-outlined">database</span>
+            <span>📊 Kaggle Datasets</span>
+          </a>
+        </li>
+        <li>
+          <a href="github.html" class="drawer__nav-item" data-nav="github">
+            <span class="material-symbols-outlined">code</span>
+            <span>💻 GitHub Projects</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="drawer__footer">
+      <p class="drawer__footer-text">B.Tech Information Technology</p>
+    </div>
+  </aside>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="main-header">
+    <div class="site-header__inner">
+      <!-- Brand -->
+      <div class="site-header__brand">
+        <img
+          src="images/logo.png"
+          alt="St. Joseph's College of Engineering Logo"
+          class="site-header__logo"
+        />
+        <div class="site-header__college">
+          <span class="site-header__college-name">St. Joseph's College of Engineering</span>
+          <span class="site-header__college-sub">(An Autonomous Institution)</span>
+          <span class="site-header__college-code">Counselling Code: 1317</span>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <a href="index.html" class="site-header__nav-link active">Home</a>
+        <a href="videos.html" class="site-header__nav-link">Videos</a>
+        <a href="kaggle.html" class="site-header__nav-link">Kaggle Datasets</a>
+        <a href="github.html" class="site-header__nav-link">GitHub Projects</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="site-header__menu-btn" id="drawer-open-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-drawer">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO SECTION (Ken Burns Slideshow) ===== -->
+  <section class="page-hero page-hero--full" aria-label="Department hero banner">
+    <div class="page-hero__bg">
+      <!-- Slideshow images — CSS animated crossfade + Ken Burns -->
+      <div class="hero-slideshow">
+        <img src="im/h1.jpg" alt="Campus view 1" class="hero-slideshow__img" />
+        <img src="im/h2.jpg" alt="Campus view 2" class="hero-slideshow__img" />
+        <img src="im/h3.jpg" alt="Campus view 3" class="hero-slideshow__img" />
+      </div>
+      <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content page-hero__content--center">
+      <div style="max-width: 720px; margin-inline: auto;">
+        <h1 class="page-hero__title">B.Tech. Information Technology</h1>
+        <p class="page-hero__subtitle">Department Resource Hub</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="material-symbols-outlined separator" style="font-size:16px;">chevron_right</span>
+          <span class="current">Department</span>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="main-content">
+    <div class="home-content">
+
+      <!-- Menu trigger bar (always visible) -->
+      <div class="menu-trigger-bar" id="home-menu-bar">
+        <button class="menu-trigger-btn" id="drawer-open-btn-2" aria-label="Open navigation menu">
+          <span class="material-symbols-outlined" style="font-size:28px;">menu</span>
+          <span class="text-label-md" style="text-transform:uppercase; letter-spacing: 0.08em;">Menu</span>
+        </button>
+      </div>
+
+      <!-- Intro Section -->
+      <section class="home-intro" aria-labelledby="intro-heading">
+        <div class="section-title-bar">
+          <h2 id="intro-heading">Department Resource Hub</h2>
+        </div>
+        <p class="home-intro__text">
+          Welcome to the centralized repository for the Information Technology Department. This platform serves as a vital junction for students and faculty to access academic materials, research datasets, and innovative project documentations. Designed to foster a collaborative technical culture, our hub ensures that excellence in engineering is just a click away.
+        </p>
+      </section>
+
+      <!-- Resource Cards -->
+      <div class="resource-cards-stack" role="list" aria-label="Department resources">
+
+        <!-- Videos Card -->
+        <article class="resource-card" id="videos" role="listitem" data-card-href="videos.html" tabindex="0" aria-label="Videos – click to explore">
+          <!-- Left: Full-height image panel -->
+          <div class="resource-card__img-panel" aria-hidden="true">
+            <img
+              src="im/image.png"
+              alt="Department video lectures"
+              class="resource-card__img"
+              loading="lazy"
+            />
+            <div class="resource-card__img-overlay"></div>
+          </div>
+          <!-- Right: Content -->
+          <div class="resource-card__body">
+            <h3 class="resource-card__title">Videos</h3>
+            <p class="resource-card__desc">
+              Access a comprehensive library of recorded seminars, technical workshops, and guest lectures from industry veterans. Stay updated with the latest technological trends through our curated educational content.
+            </p>
+            <a href="videos.html" class="resource-card__link arrow-link" tabindex="-1" aria-hidden="true">
+              Explore Videos
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Kaggle Datasets Card -->
+        <article class="resource-card" id="kaggle" role="listitem" data-card-href="kaggle.html" tabindex="0" aria-label="Kaggle Datasets – click to explore">
+          <!-- Left: Full-height image panel -->
+          <div class="resource-card__img-panel" aria-hidden="true">
+            <img
+              src="im/image copy.png"
+              alt="Kaggle AI and ML datasets"
+              class="resource-card__img"
+              loading="lazy"
+            />
+            <div class="resource-card__img-overlay"></div>
+          </div>
+          <!-- Right: Content -->
+          <div class="resource-card__body">
+            <h3 class="resource-card__title">Kaggle Datasets</h3>
+            <p class="resource-card__desc">
+              Dive into AI and Machine Learning research with our proprietary datasets and curated Kaggle links. This repository supports student research papers and advanced analytics projects within the department.
+            </p>
+            <a href="kaggle.html" class="resource-card__link arrow-link" tabindex="-1" aria-hidden="true">
+              Explore Datasets
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- GitHub Projects Card -->
+        <article class="resource-card" id="github" role="listitem" data-card-href="github.html" tabindex="0" aria-label="GitHub Projects – click to explore">
+          <!-- Left: Full-height image panel -->
+          <div class="resource-card__img-panel" aria-hidden="true">
+            <img
+              src="im/gh.jpg"
+              alt="GitHub student projects"
+              class="resource-card__img"
+              loading="lazy"
+            />
+            <div class="resource-card__img-overlay"></div>
+          </div>
+          <!-- Right: Content -->
+          <div class="resource-card__body">
+            <h3 class="resource-card__title">GitHub Projects</h3>
+            <p class="resource-card__desc">
+              Browse open-source contributions and final year projects developed by our high-achieving students. Each repository contains source code, documentation, and deployment guides for peer learning.
+            </p>
+            <a href="github.html" class="resource-card__link arrow-link" tabindex="-1" aria-hidden="true">
+              Explore Projects
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+
+      </div><!-- /.resource-cards-stack -->
+    </div><!-- /.home-content -->
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <img src="images/logo.png" alt="St. Joseph's College Logo" class="site-footer__brand-logo" />
+        <div class="site-footer__brand-info">
+          <div class="site-footer__brand-name">St. Joseph's College<br/>Of Engineering</div>
+          <p class="site-footer__brand-desc">An Autonomous Institution</p>
+        </div>
+      </div>
+      <div class="site-footer__divider"></div>
+      <div class="site-footer__contact">
+        <a href="tel:04424501060" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon">
+            <span class="material-symbols-outlined">call</span>
+          </span>
+          <span>044 - 24501060, 24501449</span>
+        </a>
+        <a href="mailto:jprstjosephs@stjosephs.ac.in" class="site-footer__contact-item">
+          <span class="site-footer__contact-icon">
+            <span class="material-symbols-outlined">mail</span>
+          </span>
+          <span>jprstjosephs@stjosephs.ac.in</span>
+        </a>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="site-footer__bottom-inner">
+        <p class="site-footer__copyright">All rights reserved St. Joseph's College of Engineering | Design by Website Development Team</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SHARED JAVASCRIPT ===== -->
+  <script src="js/main.js"></script>
+
+  <!-- Home page menu slide-left (UI-only scroll class toggle) -->
+  <script>
+    (function() {
+      var bar = document.getElementById('home-menu-bar');
+      if (!bar) return;
+      var threshold = 400;
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > threshold) {
+          bar.classList.add('scrolled-deep');
+        } else {
+          bar.classList.remove('scrolled-deep');
+        }
+      }, { passive: true });
+    })();
+  </script>
+
+  <!-- Whole-card click navigation (UI-only, preserves all existing JS) -->
+  <script>
+    (function () {
+      document.querySelectorAll('.resource-card[data-card-href]').forEach(function (card) {
+        // Click anywhere on the card
+        card.addEventListener('click', function (e) {
+          // If the click was directly on an <a> tag, let it handle itself
+          if (e.target.closest('a')) return;
+          window.location.href = card.dataset.cardHref;
+        });
+        // Keyboard: Enter / Space activates the card
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.location.href = card.dataset.cardHref;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

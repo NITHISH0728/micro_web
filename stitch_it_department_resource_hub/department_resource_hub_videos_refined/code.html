@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Videos - Engineering Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "inverse-surface": "#303031",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#c00000",
+                        "on-background": "#1b1c1c",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary-container": "#e2e3e3",
+                        "secondary": "#5f5e5e",
+                        "primary-fixed": "#ffdad4",
+                        "on-secondary-container": "#636262",
+                        "on-primary-fixed-variant": "#930000",
+                        "tertiary-container": "#636565",
+                        "primary-container": "#cc0000",
+                        "tertiary": "#4b4d4d",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#e2dfde",
+                        "inverse-on-surface": "#f2f0f0",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-primary-container": "#ffdad4",
+                        "surface-container": "#efeded",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-dim": "#dbdad9",
+                        "on-surface-variant": "#5e3f3a",
+                        "inverse-primary": "#ffb4a8",
+                        "outline": "#926e69",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface": "#fbf9f8",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "surface-variant": "#e4e2e2",
+                        "primary": "#9e0000",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "surface-bright": "#fbf9f8",
+                        "surface-container-low": "#f5f3f3",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#410000",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container-high": "#e9e8e7",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#e8bdb6",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#fbf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "container-max": "1280px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fbf9f8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .video-card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px rgba(0,0,0,0.08);
+        }
+        .active-sidebar-item {
+            background-color: rgba(158, 0, 0, 0.05);
+            color: #9e0000;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="text-on-background">
+<!-- TopNavBar -->
+<header class="bg-inverse-surface dark:bg-inverse-surface border-b border-outline-variant docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="font-headline-md text-headline-md font-bold text-surface-lowest dark:text-surface-lowest">
+                Engineering Hub
+            </div>
+<nav class="hidden md:flex items-center gap-lg ml-auto mr-md"><a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-200" href="#">Videos</a><a class="font-label-md text-label-md text-surface-lowest dark:text-surface-lowest hover:text-primary-fixed transition-colors duration-200" href="#">GitHub</a><a class="font-label-md text-label-md text-surface-lowest dark:text-surface-lowest hover:text-primary-fixed transition-colors duration-200" href="#">Kaggle</a></nav>
+<div class="flex items-center gap-md">
+<button class="transition-all duration-200 active:opacity-80 text-primary-fixed font-label-md text-label-md px-md py-base border border-primary-fixed rounded-lg hover:bg-primary hover:text-white">
+                    Sign In
+                </button>
+</div>
+</div>
+</header>
+<!-- Page Header (Department Title) -->
+<section class="bg-[#333333] text-white py-xl">
+<div class="max-w-container-max mx-auto px-gutter">
+<h1 class="font-display-lg text-display-lg mb-sm border-l-4 border-primary-container pl-md text-primary-container">BTech. Information Technology</h1>
+<nav class="flex text-label-md font-label-md text-surface-container-highest">
+<span class="hover:text-white cursor-pointer">Home</span>
+<span class="mx-xs material-symbols-outlined text-[14px] pt-1">chevron_right</span>
+<span class="hover:text-white cursor-pointer">Department</span>
+<span class="mx-xs material-symbols-outlined text-[14px] pt-1">chevron_right</span>
+<span class="text-white">Videos</span>
+</nav>
+</div>
+</section>
+<!-- Main Content Cluster -->
+<main class="max-w-container-max mx-auto px-gutter py-xl flex flex-col md:flex-row gap-lg">
+<!-- Sidebar Navigation -->
+<!-- Right Content Area -->
+<div class="w-full"><!-- Hamburger Menu Button --><div class="mb-md sticky top-16 z-20 bg-background/80 backdrop-blur-sm py-sm"><button class="p-sm bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-colors flex items-center gap-sm font-label-md text-label-md" id="menu-toggle"><span class="material-symbols-outlined">menu</span> Menu</button></div><!-- Collapsible Menu Overlay --><div class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm" id="mobile-menu"><div class="w-80 h-full bg-surface-container-low p-md shadow-xl flex flex-col"><div class="flex justify-between items-center mb-lg"><span class="font-headline-md text-headline-md font-bold">Navigation</span><button class="material-symbols-outlined p-xs hover:bg-surface-container-high rounded-full" id="menu-close">close</button></div><nav class="space-y-base"><a class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]">home</span> Home</a><a class="flex items-center gap-sm p-sm rounded-lg active-sidebar-item transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">videocam</span> Videos</a><a class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]">database</span> Kaggle Datasets</a><a class="flex items-center gap-sm p-sm rounded-lg hover:bg-surface-container-high transition-colors text-label-md font-label-md" href="#"><span class="material-symbols-outlined text-[20px]">code</span> GitHub Projects</a></nav></div></div><script>const menuToggle = document.getElementById('menu-toggle'); const mobileMenu = document.getElementById('mobile-menu'); const menuClose = document.getElementById('menu-close'); menuToggle.addEventListener('click', () => mobileMenu.classList.remove('hidden')); menuClose.addEventListener('click', () => mobileMenu.classList.add('hidden')); mobileMenu.addEventListener('click', (e) => { if (e.target === mobileMenu) mobileMenu.classList.add('hidden'); });</script>
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg relative inline-block text-primary-container">
+                        Department Videos
+                        <div class="h-1 w-12 bg-primary absolute -bottom-1 left-0"></div>
+</h2>
+</div>
+<!-- Search Bar -->
+<div class="relative w-full md:w-80 group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary">search</span>
+<input class="w-full pl-10 pr-4 py-base bg-surface-container border border-outline-variant rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-body-md" placeholder="Search lectures, webinars..." type="text"/>
+</div>
+</div>
+<!-- Video Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Video Card 1 -->
+<div class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300">
+<div class="relative group aspect-video">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">15:24</div>
+<img class="w-full h-full object-cover" data-alt="A professional still frame from a technical engineering lecture showing a professor pointing to a complex circuit diagram on a digital whiteboard. The lighting is bright and clean, typical of a modern university recording studio. High-definition quality with a shallow depth of field, focusing on the diagram." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcxaSCDeT_1qujVpskwPXJdbE3H41BphAmOJz_iyiNHy4wjOQsXnfQ4orR8zr8fz7ouQVvfwi1eUKZ7mtdHy-f9MVlWblSbM7n06FQuGfphI0dZdKelow0R3bD3AugkHrUgR6icL9tN44HX2KBxShKa-3eVtucMj2qP5M7Edi3cvrAnXC3zUE3J30Flnb2yXUkOx6Kj6GwY0z4j-KxYZsh0UjV5lmrhXbij-EdcGffo2tCPrtN9XAHXw"/>
+</div>
+<div class="p-md">
+<h3 class="font-label-md text-label-md mb-xs line-clamp-2 text-primary-container">Introduction to Advanced Data Structures and Algorithms</h3>
+<p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">A comprehensive overview of recursive analysis and complex time complexities for junior students.</p>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Oct 12, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 1.2k views</span>
+</div>
+</div>
+</div>
+<!-- Video Card 2 -->
+<div class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300">
+<div class="relative group aspect-video">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">45:10</div>
+<img class="w-full h-full object-cover" data-alt="A high-angle shot of a technology seminar hall filled with students watching a presentation about Artificial Intelligence and Machine Learning. The large screen displays neural network architectures. The atmosphere is academic and professional, with a corporate modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYa5-cUKg74Eg1_k4XlBYiQaUO_1bqbFMrX3r5AzMa3Vg_7I8GKC_QAJAyeO0ep90uad-haUUhJKznBv_a-XxrfPPgHrNS5-_H24ACF-4KOltMjzTJpPQWyl-iJ2Wk1DFmOxxxJ_B1m-7tYxQXEcxqZaue0xQtSX8yh9uf-oG8AIUxQhEoxj21bGetD68-lK1_PJWSxzGT60qMFhycbwHOFlISS_YxbB9DR82mwAbF5aJyUfT8ykvsNw"/>
+</div>
+<div class="p-md">
+<h3 class="font-label-md text-label-md mb-xs line-clamp-2 text-primary-container">AI and Machine Learning: Future of Software Engineering</h3>
+<p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Guest lecture by industry experts from Google Research on transformative AI trends.</p>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Sep 28, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 850 views</span>
+</div>
+</div>
+</div>
+<!-- Video Card 3 -->
+<div class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300">
+<div class="relative group aspect-video">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">08:45</div>
+<img class="w-full h-full object-cover" data-alt="Close-up of a modern laboratory workstation featuring high-performance computers and networking hardware. The focus is on clean cable management and blinking LED indicators in a server room environment, signifying infrastructure and networking concepts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2CjMblEfQ138rETle5L7NLWUqyHWhsfvhVocsraEcpPnTBVbfyjNp2L7gwYMx7shBVXGUyvBlnGH64r3QuQyesGMXC89P1eDem0D_nAR_NeYi6jCttEQIXkbJDB6CQ6pka4xCLbHYYQ0oamuCoFlSF0g2mxW6r5U3X7u1I1Z8-9__W7yUSc251zuB4Jirl-ps7U17gQRGJP0LOMeA_KAKA2l69PIUYR3ILneNLQvrgPjVTJVIcRflDg"/>
+</div>
+<div class="p-md">
+<h3 class="font-label-md text-label-md mb-xs line-clamp-2 text-primary-container">Networking Fundamentals: OSI Model Deep Dive</h3>
+<p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Quick tutorial on the seven layers of networking and their practical implementations.</p>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Sep 15, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 2.1k views</span>
+</div>
+</div>
+</div>
+<!-- Video Card 4 -->
+<div class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300">
+<div class="relative group aspect-video">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">22:30</div>
+<img class="w-full h-full object-cover" data-alt="A split-screen visual depicting source code on one side and a modern user interface on the other. The image is stylized with a technical blueprint aesthetic, using subtle blue and white tones with red highlights, representing web development and engineering precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACqDd5yW0Ua6Daq5UGOGKXUYMUF_wLMiau1CFSWlJ112AkfJlOMpYE1XEhIvkgnxPArCh1SOVckn7ow6sV-BUvlksc92dCKgMGkVjZzPX1181lFUIhf-U6kZE60BTazPpf18X106tCSU1-dXwk_KCeywm2w0A7WAztlUAczfP6ww9tkOc4Scq-wGwvTQd3m32S2sbOKBLVKGqgJfeXwnhJxv0l1IkyzJj0abBHhh80rj0IHqmhr22AUw"/>
+</div>
+<div class="p-md">
+<h3 class="font-label-md text-label-md mb-xs line-clamp-2 text-primary-container">Web Architecture: Building Scalable Microservices</h3>
+<p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Exploring distributed systems and Docker orchestration for modern web apps.</p>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Aug 30, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 670 views</span>
+</div>
+</div>
+</div>
+<!-- Video Card 5 -->
+<div class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300">
+<div class="relative group aspect-video">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">1:12:05</div>
+<img class="w-full h-full object-cover" data-alt="An overhead shot of an engineering student team working collaboratively with tablets and blueprints around a circular table. The setting is a brightly lit, modern university hub with minimalist white furniture and wooden accents, radiating a collaborative intellectual mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQIRbXBpvpBPQBXd_S5DXCrhFI4JaSSL3gEtPUSgOixSmGNDwvc6fvXzi55likOjW_cFf8CWbXUg88yzf4UQvo_15mRmLNQcDIMIkZZKHiFOEe9sBc4oMdbbUdPvYdMpQ3hK8C1fcilPLPH5E-vzl7Iw5oFrALbsPzDd88dI0pk5JMS1TyFWN2tXbeDwtJChE39G7h3KEhB2a7v_iYWdYid1hR9vKIFA2KxqJlX8T_gUlgPv00ZHuLGg"/>
+</div>
+<div class="p-md">
+<h3 class="font-label-md text-label-md mb-xs line-clamp-2 text-primary-container">Cyber Security: Workshop on Ethical Hacking</h3>
+<p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Hands-on session covering penetration testing and network defense strategies.</p>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Aug 22, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 3.4k views</span>
+</div>
+</div>
+</div>
+<!-- Video Card 6 -->
+<div class="video-card-hover bg-white border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300">
+<div class="relative group aspect-video">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors duration-300 z-10"></div>
+<div class="absolute inset-0 flex items-center justify-center z-20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-2 right-2 bg-black/80 text-white text-[10px] font-bold px-2 py-0.5 rounded z-20">18:12</div>
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist 3D rendering of a database schema, showing interconnected tables and data flow arrows. The background is a soft gray, with primary red accents for key data entities. The lighting is soft and ambient, creating a high-end educational graphic feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJcs37PkIarZ_vvRYOHbXwx46GUdzb_h_e8oGQewkpDwdrZyQMzJJv3OPyEwLECzmszr-3fA7_E9avLU90yCBXYI2Oqx1KZqicJ3ytjCiSR3qmej-tQwyZQEqlAQSRb-Cu6vqcpkQ8a5XGVD8OZ58WPV9nIwN0LOvIA5fvgXJBHWL-Y35MhujjFzqpQOtTCd4VQ5Zin13XqO-WyMgCqPKXeW6m9bg-LE8v-T-0uCNU-DubXoxQtru1kQ"/>
+</div>
+<div class="p-md">
+<h3 class="font-label-md text-label-md mb-xs line-clamp-2 text-primary-container">Database Management Systems: SQL vs NoSQL</h3>
+<p class="font-label-sm text-label-sm text-secondary mb-md line-clamp-2">Comparing relational databases with document stores for high-traffic applications.</p>
+<div class="flex items-center justify-between text-label-sm font-label-sm text-on-surface-variant">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">calendar_month</span> Aug 05, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">visibility</span> 1.8k views</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-xl flex items-center justify-center gap-base">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-inverse-surface border-t border-tertiary-container full-width">
+<div class="w-full py-xl px-gutter max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start md:items-center">
+<div class="mb-md md:mb-0">
+<div class="font-label-md text-label-md font-bold text-surface-lowest mb-xs">Engineering Hub</div>
+<div class="font-label-sm text-label-sm text-secondary-fixed-dim">© 2024 College of Engineering. All rights reserved.</div>
+</div>
+<div class="flex flex-wrap gap-md">
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Contact Us</a>
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Accessibility</a>
+<a class="font-label-sm text-label-sm text-secondary-fixed-dim hover:text-surface-lowest transition-colors duration-200" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple search interaction logic
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.video-card-hover');
+            cards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                if(title.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth header transition on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
